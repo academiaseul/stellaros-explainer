@@ -1,0 +1,8 @@
+node_modules/
+dist/
+static-dist/
+coverage/
+*.log
+.env
+.env.*
+.vercel

@@ -1,0 +1,97 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { createServer, type Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { Account, Asset, Keypair, Networks, Operation, TransactionBuilder } from '@stellar/stellar-sdk';
+import { handle } from '../src/server.js';
+import { parseInput, InputError } from '../src/input.js';
+import { RateLimiter } from '../src/rate-limit.js';
+
+const kp = (n: number) => Keypair.fromRawEd25519Seed(Buffer.alloc(32, n));
+const xdrTx = new TransactionBuilder(new Account(kp(1).publicKey(), '1'), { fee: '100', networkPassphrase: Networks.TESTNET })
+  .addOperation(Operation.payment({ destination: kp(2).publicKey(), asset: Asset.native(), amount: '3' }))
+  .setTimeout(0)
+  .build()
+  .toXDR();
+
+describe('parseInput', () => {
+  it('accepts raw XDR with a network', () => {
+    expect(parseInput(JSON.stringify({ input: ` ${xdrTx} `, network: 'testnet' }))).toEqual({ xdr: xdrTx, network: 'testnet', fromSep7: false });
+  });
+
+  it('reads XDR and network from a SEP-7 link and ignores the callback', () => {
+    const link = `web+stellar:tx?xdr=${encodeURIComponent(xdrTx)}&network_passphrase=${encodeURIComponent(Networks.TESTNET)}&callback=url%3Ahttps%3A%2F%2Fevil.example`;
+    expect(parseInput(JSON.stringify({ input: link }))).toEqual({ xdr: xdrTx, network: 'testnet', fromSep7: true });
+  });
+
+  it('defaults SEP-7 links without a passphrase to the public network', () => {
+    expect(parseInput(JSON.stringify({ input: `web+stellar:tx?xdr=${encodeURIComponent(xdrTx)}` })).network).toBe('mainnet');
+  });
+
+  it.each([
+    ['not json', 'BAD_JSON'],
+    [JSON.stringify({}), 'MISSING_XDR'],
+    [JSON.stringify({ input: 'AAAA', network: 'moonnet' }), 'BAD_NETWORK'],
+    [JSON.stringify({ input: 'web+stellar:pay?destination=G' }), 'UNSUPPORTED_SEP7'],
+  ])('rejects %s', (body, code) => {
+    try {
+      parseInput(body);
+      expect.unreachable();
+    } catch (e) {
+      expect(e).toBeInstanceOf(InputError);
+      expect((e as InputError).code).toBe(code);
+    }
+  });
+});
+
+describe('RateLimiter', () => {
+  it('allows a burst up to capacity, then refills over time', () => {
+    let now = 0;
+    const rl = new RateLimiter({ capacity: 3, refillPerMinute: 3, now: () => now });
+    expect([rl.take('a'), rl.take('a'), rl.take('a'), rl.take('a')]).toEqual([true, true, true, false]);
+    expect(rl.take('b')).toBe(true);
+    now += 20_000; // one token back
+    expect(rl.take('a')).toBe(true);
+    expect(rl.take('a')).toBe(false);
+  });
+});
+
+describe('HTTP server', () => {
+  let server: Server;
+  let base: string;
+  beforeAll(async () => {
+    server = createServer((req, res) => void handle(req, res));
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+    base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  });
+  afterAll(() => new Promise<void>((r) => server.close(() => r())));
+
+  it('serves the page with a strict CSP and no caching', async () => {
+    const res = await fetch(`${base}/`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-security-policy')).toContain("script-src 'self'");
+    expect(res.headers.get('content-security-policy')).toContain("frame-ancestors 'none'");
+    expect(res.headers.get('cache-control')).toBe('no-store');
+    expect(await res.text()).toContain('Transaction Explainer');
+  });
+
+  it('explains a transaction', async () => {
+    const res = await fetch(`${base}/api/explain`, { method: 'POST', body: JSON.stringify({ input: xdrTx, network: 'testnet' }) });
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { explanation: { operations: { summary: string }[] }; explanationHash: string };
+    expect(body.explanation.operations[0]!.summary).toBe(`Pay 3 XLM from ${kp(1).publicKey()} to ${kp(2).publicKey()}.`);
+    expect(body.explanationHash).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  it('returns 422 for invalid XDR without echoing it', async () => {
+    const res = await fetch(`${base}/api/explain`, { method: 'POST', body: JSON.stringify({ input: 'SECRET-LOOKING-JUNK', network: 'testnet' }) });
+    expect(res.status).toBe(422);
+    expect(await res.text()).not.toContain('SECRET-LOOKING-JUNK');
+  });
+
+  it('rejects oversized bodies and wrong methods', async () => {
+    const big = await fetch(`${base}/api/explain`, { method: 'POST', body: JSON.stringify({ input: 'A'.repeat(70_000) }) });
+    expect(big.status).toBe(413);
+    const get = await fetch(`${base}/api/explain`);
+    expect(get.status).toBe(405);
+  });
+});

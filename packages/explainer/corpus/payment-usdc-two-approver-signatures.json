@@ -1,0 +1,136 @@
+{
+  "name": "payment-usdc-two-approver-signatures",
+  "network": "testnet",
+  "input": {
+    "xdr": "AAAAAgAAAACKiOPddAnxlf1S2y08ul1yymcJvx2UEhvzdIgBtA9vXAAAAGQAAAAAAAAD6QAAAAEAAAAAAAAAAAAAAABqsUmQAAAAAQAAAA1JTlYtMjAyNi0wMDQyAAAAAAAAAQAAAAAAAAABAAAAABOY9ixtGkV8UbpqS189vS9p/KkyFiGNyJl+QWvRfZPKAAAAAVVTREMAAAAAypOsFwUYcHHWe4PH/w7+gQjo7EUwV113JoeTM9vavnwAAAAF0h26AAAAAAAAAAACj8mzlAAAAEAzC3I+bZFzqI2yMtT60xtAlulyzSOcPhi+lULAUFK7BkSFH5qmKSK5qAYkgWlv5FcUYt95+ySn8sXj/dCD0dMJrIc30QAAAEA4vm3+mdWvSZchC8p7R96IckcvFY/sHhf48RU3NZio4RwfppQbvwItLcwAC8Z/rBhuuYIZ0h9K7H+blsmKDHsK",
+    "context": {
+      "now": 1790000000,
+      "assets": [
+        {
+          "code": "USDC",
+          "issuer": "GDFJHLAXAUMHA4OWPOB4P7YO72AQR2HMIUYFOXLXE2DZGM633K7HZDQP",
+          "verified": true,
+          "homeDomain": "issuer.example",
+          "flags": {
+            "authRevocable": true,
+            "authClawbackEnabled": false
+          }
+        }
+      ],
+      "accounts": [
+        {
+          "address": "GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR",
+          "thresholds": {
+            "low": 4,
+            "medium": 4,
+            "high": 8
+          },
+          "signers": [
+            {
+              "key": "GCATS5YOVB6ROX2WUNKGNQ2MP3GMXDMKSG2O4N5CLX3A6W4PZGZZI55U",
+              "weight": 2
+            },
+            {
+              "key": "GDWUSKGGFDI4FRXK5EBTRECZSVQSSWJHHJOGH6JWG3AUMFFMQ435DIAG",
+              "weight": 2
+            },
+            {
+              "key": "GBXHUHG5FGYLPD6RHL2MKWMP572O6KUXCZXDZJXS4T57ZTMAKBN7DWXN",
+              "weight": 3
+            },
+            {
+              "key": "GCFIOX77D2ZYIUKXPLGVV7XEAVCWK2G5PSE6BEEGHICVPPD26SPRPPVB",
+              "weight": 3
+            },
+            {
+              "key": "GDVEU3DD4KOFECV66VIHWEZOYX4ZKR3WV27L464SIIPOU2IUI3JCZA57",
+              "weight": 3
+            },
+            {
+              "key": "GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR",
+              "weight": 0
+            }
+          ]
+        }
+      ],
+      "destinations": [
+        {
+          "address": "GAJZR5RMNUNEK7CRXJVEWXZ5XUXWT7FJGILCDDOITF7EC26RPWJ4UVOE",
+          "exists": true,
+          "trustlines": [
+            "USDC:GDFJHLAXAUMHA4OWPOB4P7YO72AQR2HMIUYFOXLXE2DZGM633K7HZDQP"
+          ]
+        }
+      ]
+    }
+  },
+  "explanationHash": "b02d171153e6c1430ca3573873e046799af426c2f75ebcbdb72cdf58d99855b0",
+  "explanation": {
+    "version": "0.1.0",
+    "network": "testnet",
+    "txHash": "82169b48d18b5cf08cbcd7671bfe4748187a233ef01e1b9ac51aeeea3ca2cfee",
+    "envelope": {
+      "kind": "transaction",
+      "source": {
+        "address": "GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR",
+        "kind": "account"
+      },
+      "maxFee": {
+        "stroops": "100",
+        "xlm": "0.00001"
+      },
+      "sequence": "1001",
+      "memo": {
+        "type": "text",
+        "value": "INV-2026-0042"
+      },
+      "preconditions": {
+        "maxTime": "2026-09-21T15:13:20.000Z"
+      },
+      "signatureCount": 2
+    },
+    "operations": [
+      {
+        "index": 0,
+        "type": "payment",
+        "source": {
+          "address": "GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR",
+          "kind": "account"
+        },
+        "sourceIsTxSource": true,
+        "threshold": "medium",
+        "summary": "Pay 2500 USDC (issuer GDFJHLAXAUMHA4OWPOB4P7YO72AQR2HMIUYFOXLXE2DZGM633K7HZDQP) from GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR to GAJZR5RMNUNEK7CRXJVEWXZ5XUXWT7FJGILCDDOITF7EC26RPWJ4UVOE.",
+        "fields": {
+          "destination": {
+            "address": "GAJZR5RMNUNEK7CRXJVEWXZ5XUXWT7FJGILCDDOITF7EC26RPWJ4UVOE",
+            "kind": "account"
+          },
+          "asset": {
+            "kind": "classic",
+            "code": "USDC",
+            "issuer": "GDFJHLAXAUMHA4OWPOB4P7YO72AQR2HMIUYFOXLXE2DZGM633K7HZDQP"
+          },
+          "amount": "2500"
+        },
+        "fullyExplained": true
+      }
+    ],
+    "thresholds": [
+      {
+        "account": "GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR",
+        "required": "medium",
+        "weightNeeded": 4,
+        "weightPresent": 4
+      }
+    ],
+    "warnings": [
+      {
+        "code": "ASSET_REVOCABLE",
+        "severity": "caution",
+        "message": "The issuer of USDC can freeze holders' balances.",
+        "opIndex": 0
+      }
+    ],
+    "completeness": "full"
+  }
+}

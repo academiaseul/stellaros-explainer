@@ -1,0 +1,15 @@
+{
+  "name": "@stellaros/explainer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Decode any Stellar transaction (XDR) into a plain-language, structured explanation with required thresholds and preflight warnings. Works offline. Independent project, not affiliated with, sponsored or endorsed by the Stellar Development Foundation.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.2.1",
+    "@stellaros/money": "0.0.0"
+  }
+}

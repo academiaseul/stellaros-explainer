@@ -1,0 +1,23 @@
+{
+  "name": "@stellaros/explain-web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Public 'paste XDR, read what it does' tool. No login, no wallet connection, never signs or submits.",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "dev": "tsx watch src/server.ts",
+    "build:static": "tsx build-static.ts",
+    "build": "tsx build-static.ts"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.2.1",
+    "@stellaros/explainer": "0.1.0",
+    "buffer": "6.0.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "tsx": "4.23.15"
+  }
+}

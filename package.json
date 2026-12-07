@@ -1,0 +1,29 @@
+{
+  "name": "stellaros-explainer",
+  "private": true,
+  "description": "StellarOS Explainer: read exactly what a Stellar transaction does before you sign it. Independent project, not affiliated with, sponsored or endorsed by the Stellar Development Foundation.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22 <25"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run test",
+    "build": "npm run build -w @stellaros/explain-web",
+    "start": "npm run start -w @stellaros/explain-web",
+    "preview": "tsx apps/explain-web/serve-static.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "fast-check": "4.10.2",
+    "typescript": "5.9.3",
+    "vitest": "5.0.3",
+    "tsx": "4.23.15"
+  }
+}

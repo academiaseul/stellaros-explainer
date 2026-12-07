@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StellarOS · Transaction Explainer</title>
+<meta name="description" content="Paste a Stellar transaction and see exactly what it does before anyone signs it.">
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --ink: #1b1d22; --muted: #5c6370; --line: #e2e2dd;
+    --accent: #2f5bd3; --accent-ink: #fff; --danger: #b42318; --danger-bg: #fdecea; --caution: #8a5a00; --caution-bg: #fff4dc;
+    --info: #2f5bd3; --info-bg: #eaf0fd; --ok: #1f7a3f; --ok-bg: #e8f5ec; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121317; --panel: #1b1d23; --ink: #e8e9ec; --muted: #9aa1ad; --line: #2c2f37;
+      --accent: #7d9cf0; --accent-ink: #121317; --danger: #ff8a7a; --danger-bg: #3a1d1a; --caution: #f1c26b; --caution-bg: #352a12;
+      --info: #9db4f5; --info-bg: #1c2540; --ok: #7ccf98; --ok-bg: #16301f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .lede { color: var(--muted); margin: 0 0 24px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  label { font-weight: 600; display: block; margin-bottom: 6px; }
+  textarea { width: 100%; min-height: 120px; font: 13px/1.4 var(--mono); padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); resize: vertical; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  select, button { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; cursor: pointer; }
+  button.primary:disabled { opacity: .6; cursor: progress; }
+  .hint { color: var(--muted); font-size: 13px; }
+  a { color: var(--accent); }
+  .verdict { font-weight: 700; font-size: 16px; padding: 12px 14px; border-radius: 8px; margin-bottom: 12px; }
+  .verdict.block { background: var(--danger-bg); color: var(--danger); }
+  .verdict.review { background: var(--caution-bg); color: var(--caution); }
+  .verdict.clear { background: var(--ok-bg); color: var(--ok); }
+  .warn { border-left: 4px solid; padding: 8px 12px; margin: 8px 0; border-radius: 4px; }
+  .warn.danger { border-color: var(--danger); background: var(--danger-bg); }
+  .warn.caution { border-color: var(--caution); background: var(--caution-bg); }
+  .warn.info { border-color: var(--info); background: var(--info-bg); }
+  .warn code { font-size: 12px; opacity: .8; }
+  h2 { font-size: 16px; margin: 0 0 10px; }
+  ol.ops { padding-left: 22px; margin: 0; }
+  ol.ops li { margin: 10px 0; overflow-wrap: anywhere; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-right: 6px; border: 1px solid var(--line); color: var(--muted); }
+  .badge.high { color: var(--danger); border-color: var(--danger); }
+  .badge.partial { color: var(--caution); border-color: var(--caution); }
+  dl.kv { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 4px 16px; margin: 0; }
+  dl.kv dt { color: var(--muted); overflow-wrap: anywhere; min-width: 0; }
+  dl.kv dd { margin: 0; font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; min-width: 0; }
+  @media (max-width: 600px) {
+    dl.kv { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    dl.kv dd { margin-bottom: 8px; }
+    .warn, .panel, textarea { overflow-wrap: anywhere; }
+  }
+  details summary { cursor: pointer; color: var(--muted); }
+  pre { font: 12px/1.45 var(--mono); overflow: auto; background: var(--bg); padding: 10px; border-radius: 8px; max-height: 420px; }
+  .error { color: var(--danger); font-weight: 600; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 32px; }
+  h1 .sub { font-weight: 400; color: var(--muted); }
+  [hidden] { display: none !important; }
+</style>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>StellarOS <span class="sub">Transaction Explainer</span></h1>
+  <p class="lede">Paste a Stellar transaction (XDR) or a <code>web+stellar:tx</code> link. See exactly what it does, who must sign, and what could go wrong, before anyone signs.</p>
+
+  <section class="panel">
+    <label for="input">Transaction XDR or SEP-7 link</label>
+    <textarea id="input" spellcheck="false" autocomplete="off" placeholder="AAAAAgAAAAA…"></textarea>
+    <div class="row">
+      <label for="network" style="margin:0">Network</label>
+      <select id="network">
+        <option value="mainnet">Mainnet (public network)</option>
+        <option value="testnet">Testnet</option>
+      </select>
+      <button id="go" class="primary" type="button">Explain</button>
+      <span class="hint">Nothing is signed, submitted or stored. No wallet connection.</span>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section id="result" hidden>
+    <div id="verdict" class="verdict"></div>
+    <div class="panel" id="warnings-panel">
+      <h2>Warnings</h2>
+      <div id="warnings"></div>
+    </div>
+    <div class="panel">
+      <h2>What it does</h2>
+      <ol class="ops" id="ops"></ol>
+    </div>
+    <div class="panel">
+      <h2>Who must sign</h2>
+      <dl class="kv" id="thresholds"></dl>
+    </div>
+    <div class="panel">
+      <h2>Envelope</h2>
+      <dl class="kv" id="envelope"></dl>
+      <details style="margin-top:12px"><summary>Full structured explanation (JSON)</summary><pre id="raw"></pre></details>
+    </div>
+  </section>
+
+  <footer>
+    This is independent software, not affiliated with, sponsored or endorsed by the Stellar Development Foundation. Stellar is a trademark of the Stellar Development Foundation.
+    Open source (Apache-2.0): <a href="https://github.com/academiaseul/stellaros-explainer">github.com/academiaseul/stellaros-explainer</a>.
+    Entered in the Build Your Bridge hackathon (December 2026). The first version predates the hackathon, and the code is written with AI assistance; the README has the details.
+    Classic operations are decoded by our own rules. Stellar has no dry run for them. Smart-contract calls are shown as far as they can be decoded. Anything not fully explained is marked, and you should not sign it without independent verification.
+  </footer>
+</main>
+</body>
+</html>

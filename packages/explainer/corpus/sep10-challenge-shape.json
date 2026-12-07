@@ -1,0 +1,88 @@
+{
+  "name": "sep10-challenge-shape",
+  "network": "testnet",
+  "input": {
+    "xdr": "AAAAAgAAAABDpy5xRAF2LfZraMJt+98mgqrsnyR07KRhPkJKD7r9PAAAAMgAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAABqsUmQAAAAAAAAAAIAAAABAAAAAIqI4910CfGV/VLbLTy6XXLKZwm/HZQSG/N0iAG0D29cAAAACgAAABNhbmNob3IuZXhhbXBsZSBhdXRoAAAAAAEAAABAQndjSEJ3Y0hCd2NIQndjSEJ3Y0hCd2NIQndjSEJ3Y0hCd2NIQndjSEJ3Y0hCd2NIQndjSEJ3Y0hCd2NIQndjSAAAAAEAAAAAQ6cucUQBdi32a2jCbfvfJoKq7J8kdOykYT5CSg+6/TwAAAAKAAAAD3dlYl9hdXRoX2RvbWFpbgAAAAABAAAADmFuY2hvci5leGFtcGxlAAAAAAAAAAAAAA==",
+    "context": {
+      "now": 1790000000
+    }
+  },
+  "explanationHash": "995b4e6277f95f4683b9a2060b0d73e663ef37ad95690e2166613f2215561dc0",
+  "explanation": {
+    "version": "0.1.0",
+    "network": "testnet",
+    "txHash": "07b229c4c55285a77448fff8411842d6c64c871a412f6945770a0e3f06cc9e3c",
+    "envelope": {
+      "kind": "transaction",
+      "source": {
+        "address": "GBB2OLTRIQAXMLPWNNUME3P334TIFKXMT4SHJ3FEME7EESQPXL6TZAU6",
+        "kind": "account"
+      },
+      "maxFee": {
+        "stroops": "200",
+        "xlm": "0.00002"
+      },
+      "sequence": "0",
+      "memo": {
+        "type": "none"
+      },
+      "preconditions": {
+        "maxTime": "2026-09-21T15:13:20.000Z"
+      },
+      "signatureCount": 0
+    },
+    "operations": [
+      {
+        "index": 0,
+        "type": "manageData",
+        "source": {
+          "address": "GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR",
+          "kind": "account"
+        },
+        "sourceIsTxSource": false,
+        "threshold": "medium",
+        "summary": "Set data entry \"anchor.example auth\" on GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR to \"BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcH\".",
+        "fields": {
+          "name": "anchor.example auth",
+          "valueBase64": "QndjSEJ3Y0hCd2NIQndjSEJ3Y0hCd2NIQndjSEJ3Y0hCd2NIQndjSEJ3Y0hCd2NIQndjSEJ3Y0hCd2NIQndjSA=="
+        },
+        "fullyExplained": true
+      },
+      {
+        "index": 1,
+        "type": "manageData",
+        "source": {
+          "address": "GBB2OLTRIQAXMLPWNNUME3P334TIFKXMT4SHJ3FEME7EESQPXL6TZAU6",
+          "kind": "account"
+        },
+        "sourceIsTxSource": true,
+        "threshold": "medium",
+        "summary": "Set data entry \"web_auth_domain\" on GBB2OLTRIQAXMLPWNNUME3P334TIFKXMT4SHJ3FEME7EESQPXL6TZAU6 to \"anchor.example\".",
+        "fields": {
+          "name": "web_auth_domain",
+          "valueBase64": "YW5jaG9yLmV4YW1wbGU="
+        },
+        "fullyExplained": true
+      }
+    ],
+    "thresholds": [
+      {
+        "account": "GBB2OLTRIQAXMLPWNNUME3P334TIFKXMT4SHJ3FEME7EESQPXL6TZAU6",
+        "required": "medium"
+      },
+      {
+        "account": "GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR",
+        "required": "medium"
+      }
+    ],
+    "warnings": [
+      {
+        "code": "OP_SOURCE_DIFFERS",
+        "severity": "info",
+        "message": "Operation 1 acts on behalf of GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR, not the transaction source; that account's signers must approve it.",
+        "opIndex": 0
+      }
+    ],
+    "completeness": "full"
+  }
+}

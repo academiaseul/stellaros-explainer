@@ -1,0 +1,306 @@
+{
+  "name": "create-vault-atomic",
+  "network": "testnet",
+  "input": {
+    "xdr": "AAAAAgAAAACKiOPddAnxlf1S2y08ul1yymcJvx2UEhvzdIgBtA9vXAAAArwAAAAAAAAD6QAAAAEAAAAAAAAAAAAAAABqsUmQAAAAAAAAAAcAAAAAAAAAAAAAAABmvn4zLHpFMzK9nQp/fbBV9cXvGgatpm2Ys5+2gQxHOgAAAAAF9eEAAAAAAQAAAABmvn4zLHpFMzK9nQp/fbBV9cXvGgatpm2Ys5+2gQxHOgAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAgTl3Dqh9F19Wo1Rmw0x+zMuNipG07jeiXfYPW4/Js5QAAAACAAAAAQAAAABmvn4zLHpFMzK9nQp/fbBV9cXvGgatpm2Ys5+2gQxHOgAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAA7UkoxijRwsbq6QM4kFmVYSlZJzpcY/k2NsFGFKyHN9EAAAACAAAAAQAAAABmvn4zLHpFMzK9nQp/fbBV9cXvGgatpm2Ys5+2gQxHOgAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAbnoc3Smwt4/ROvTFWY/v9O8qlxZuPKby5Pv8zYBQW/EAAAADAAAAAQAAAABmvn4zLHpFMzK9nQp/fbBV9cXvGgatpm2Ys5+2gQxHOgAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAiodf/x6zhFFXes1a/uQFRWVo3XyJ4JCGOgVXvHr0nxcAAAADAAAAAQAAAABmvn4zLHpFMzK9nQp/fbBV9cXvGgatpm2Ys5+2gQxHOgAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAA6kpsY+KcUgq+9VB7Ey7F+ZVHdq6+vnuSQh7qaRRG0iwAAAADAAAAAQAAAABmvn4zLHpFMzK9nQp/fbBV9cXvGgatpm2Ys5+2gQxHOgAAAAUAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAEAAAAEAAAAAQAAAAQAAAABAAAACAAAAAAAAAAAAAAAAAAAAAA=",
+    "context": {
+      "now": 1790000000,
+      "assets": [
+        {
+          "code": "USDC",
+          "issuer": "GDFJHLAXAUMHA4OWPOB4P7YO72AQR2HMIUYFOXLXE2DZGM633K7HZDQP",
+          "verified": true,
+          "homeDomain": "issuer.example",
+          "flags": {
+            "authRevocable": true,
+            "authClawbackEnabled": false
+          }
+        }
+      ],
+      "accounts": [
+        {
+          "address": "GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR",
+          "thresholds": {
+            "low": 4,
+            "medium": 4,
+            "high": 8
+          },
+          "signers": [
+            {
+              "key": "GCATS5YOVB6ROX2WUNKGNQ2MP3GMXDMKSG2O4N5CLX3A6W4PZGZZI55U",
+              "weight": 2
+            },
+            {
+              "key": "GDWUSKGGFDI4FRXK5EBTRECZSVQSSWJHHJOGH6JWG3AUMFFMQ435DIAG",
+              "weight": 2
+            },
+            {
+              "key": "GBXHUHG5FGYLPD6RHL2MKWMP572O6KUXCZXDZJXS4T57ZTMAKBN7DWXN",
+              "weight": 3
+            },
+            {
+              "key": "GCFIOX77D2ZYIUKXPLGVV7XEAVCWK2G5PSE6BEEGHICVPPD26SPRPPVB",
+              "weight": 3
+            },
+            {
+              "key": "GDVEU3DD4KOFECV66VIHWEZOYX4ZKR3WV27L464SIIPOU2IUI3JCZA57",
+              "weight": 3
+            },
+            {
+              "key": "GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR",
+              "weight": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "explanationHash": "ec3fbc9b22109f9525572a29133ce3be7dc291a390c58fa49ff6e41bcf5dc5fc",
+  "explanation": {
+    "version": "0.1.0",
+    "network": "testnet",
+    "txHash": "5f29546dd8ce8ccf5565afee86860dd8ff4822cdd6b74ca2e5f6784c469d0912",
+    "envelope": {
+      "kind": "transaction",
+      "source": {
+        "address": "GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR",
+        "kind": "account"
+      },
+      "maxFee": {
+        "stroops": "700",
+        "xlm": "0.00007"
+      },
+      "sequence": "1001",
+      "memo": {
+        "type": "none"
+      },
+      "preconditions": {
+        "maxTime": "2026-09-21T15:13:20.000Z"
+      },
+      "signatureCount": 0
+    },
+    "operations": [
+      {
+        "index": 0,
+        "type": "createAccount",
+        "source": {
+          "address": "GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR",
+          "kind": "account"
+        },
+        "sourceIsTxSource": true,
+        "threshold": "medium",
+        "summary": "Create account GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2 and fund it with 10 XLM from GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR.",
+        "fields": {
+          "destination": {
+            "address": "GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2",
+            "kind": "account"
+          },
+          "startingBalance": "10"
+        },
+        "fullyExplained": true
+      },
+      {
+        "index": 1,
+        "type": "setOptions",
+        "source": {
+          "address": "GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2",
+          "kind": "account"
+        },
+        "sourceIsTxSource": false,
+        "threshold": "high",
+        "summary": "Account settings for GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2: set signer GCATS5YOVB6ROX2WUNKGNQ2MP3GMXDMKSG2O4N5CLX3A6W4PZGZZI55U (ed25519) to weight 2.",
+        "fields": {
+          "signer": {
+            "key": "GCATS5YOVB6ROX2WUNKGNQ2MP3GMXDMKSG2O4N5CLX3A6W4PZGZZI55U",
+            "kind": "ed25519",
+            "weight": 2
+          }
+        },
+        "fullyExplained": true
+      },
+      {
+        "index": 2,
+        "type": "setOptions",
+        "source": {
+          "address": "GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2",
+          "kind": "account"
+        },
+        "sourceIsTxSource": false,
+        "threshold": "high",
+        "summary": "Account settings for GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2: set signer GDWUSKGGFDI4FRXK5EBTRECZSVQSSWJHHJOGH6JWG3AUMFFMQ435DIAG (ed25519) to weight 2.",
+        "fields": {
+          "signer": {
+            "key": "GDWUSKGGFDI4FRXK5EBTRECZSVQSSWJHHJOGH6JWG3AUMFFMQ435DIAG",
+            "kind": "ed25519",
+            "weight": 2
+          }
+        },
+        "fullyExplained": true
+      },
+      {
+        "index": 3,
+        "type": "setOptions",
+        "source": {
+          "address": "GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2",
+          "kind": "account"
+        },
+        "sourceIsTxSource": false,
+        "threshold": "high",
+        "summary": "Account settings for GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2: set signer GBXHUHG5FGYLPD6RHL2MKWMP572O6KUXCZXDZJXS4T57ZTMAKBN7DWXN (ed25519) to weight 3.",
+        "fields": {
+          "signer": {
+            "key": "GBXHUHG5FGYLPD6RHL2MKWMP572O6KUXCZXDZJXS4T57ZTMAKBN7DWXN",
+            "kind": "ed25519",
+            "weight": 3
+          }
+        },
+        "fullyExplained": true
+      },
+      {
+        "index": 4,
+        "type": "setOptions",
+        "source": {
+          "address": "GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2",
+          "kind": "account"
+        },
+        "sourceIsTxSource": false,
+        "threshold": "high",
+        "summary": "Account settings for GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2: set signer GCFIOX77D2ZYIUKXPLGVV7XEAVCWK2G5PSE6BEEGHICVPPD26SPRPPVB (ed25519) to weight 3.",
+        "fields": {
+          "signer": {
+            "key": "GCFIOX77D2ZYIUKXPLGVV7XEAVCWK2G5PSE6BEEGHICVPPD26SPRPPVB",
+            "kind": "ed25519",
+            "weight": 3
+          }
+        },
+        "fullyExplained": true
+      },
+      {
+        "index": 5,
+        "type": "setOptions",
+        "source": {
+          "address": "GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2",
+          "kind": "account"
+        },
+        "sourceIsTxSource": false,
+        "threshold": "high",
+        "summary": "Account settings for GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2: set signer GDVEU3DD4KOFECV66VIHWEZOYX4ZKR3WV27L464SIIPOU2IUI3JCZA57 (ed25519) to weight 3.",
+        "fields": {
+          "signer": {
+            "key": "GDVEU3DD4KOFECV66VIHWEZOYX4ZKR3WV27L464SIIPOU2IUI3JCZA57",
+            "kind": "ed25519",
+            "weight": 3
+          }
+        },
+        "fullyExplained": true
+      },
+      {
+        "index": 6,
+        "type": "setOptions",
+        "source": {
+          "address": "GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2",
+          "kind": "account"
+        },
+        "sourceIsTxSource": false,
+        "threshold": "high",
+        "summary": "Account settings for GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2: set the master key weight to 0; set thresholds low=4, medium=4, high=8.",
+        "fields": {
+          "masterWeight": 0,
+          "thresholds": {
+            "low": 4,
+            "medium": 4,
+            "high": 8
+          }
+        },
+        "fullyExplained": true
+      }
+    ],
+    "thresholds": [
+      {
+        "account": "GCFIRY65OQE7DFP5KLNS2PF2LVZMUZYJX4OZIEQ36N2IQANUB5XVYOJR",
+        "required": "medium",
+        "weightNeeded": 4,
+        "weightPresent": 0
+      },
+      {
+        "account": "GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2",
+        "required": "high"
+      }
+    ],
+    "warnings": [
+      {
+        "code": "SIGNER_OR_THRESHOLD_CHANGE",
+        "severity": "danger",
+        "message": "Changes who can sign for GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2. Check every key and weight; a mistake can lock the account or hand control to someone else.",
+        "opIndex": 1
+      },
+      {
+        "code": "SIGNER_OR_THRESHOLD_CHANGE",
+        "severity": "danger",
+        "message": "Changes who can sign for GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2. Check every key and weight; a mistake can lock the account or hand control to someone else.",
+        "opIndex": 2
+      },
+      {
+        "code": "SIGNER_OR_THRESHOLD_CHANGE",
+        "severity": "danger",
+        "message": "Changes who can sign for GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2. Check every key and weight; a mistake can lock the account or hand control to someone else.",
+        "opIndex": 3
+      },
+      {
+        "code": "SIGNER_OR_THRESHOLD_CHANGE",
+        "severity": "danger",
+        "message": "Changes who can sign for GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2. Check every key and weight; a mistake can lock the account or hand control to someone else.",
+        "opIndex": 4
+      },
+      {
+        "code": "SIGNER_OR_THRESHOLD_CHANGE",
+        "severity": "danger",
+        "message": "Changes who can sign for GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2. Check every key and weight; a mistake can lock the account or hand control to someone else.",
+        "opIndex": 5
+      },
+      {
+        "code": "SIGNER_OR_THRESHOLD_CHANGE",
+        "severity": "danger",
+        "message": "Changes who can sign for GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2. Check every key and weight; a mistake can lock the account or hand control to someone else.",
+        "opIndex": 6
+      },
+      {
+        "code": "OP_SOURCE_DIFFERS",
+        "severity": "info",
+        "message": "Operation 2 acts on behalf of GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2, not the transaction source; that account's signers must approve it.",
+        "opIndex": 1
+      },
+      {
+        "code": "OP_SOURCE_DIFFERS",
+        "severity": "info",
+        "message": "Operation 3 acts on behalf of GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2, not the transaction source; that account's signers must approve it.",
+        "opIndex": 2
+      },
+      {
+        "code": "OP_SOURCE_DIFFERS",
+        "severity": "info",
+        "message": "Operation 4 acts on behalf of GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2, not the transaction source; that account's signers must approve it.",
+        "opIndex": 3
+      },
+      {
+        "code": "OP_SOURCE_DIFFERS",
+        "severity": "info",
+        "message": "Operation 5 acts on behalf of GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2, not the transaction source; that account's signers must approve it.",
+        "opIndex": 4
+      },
+      {
+        "code": "OP_SOURCE_DIFFERS",
+        "severity": "info",
+        "message": "Operation 6 acts on behalf of GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2, not the transaction source; that account's signers must approve it.",
+        "opIndex": 5
+      },
+      {
+        "code": "OP_SOURCE_DIFFERS",
+        "severity": "info",
+        "message": "Operation 7 acts on behalf of GBTL47RTFR5EKMZSXWOQU735WBK7LRPPDIDK3JTNTCZZ7NUBBRDTVSK2, not the transaction source; that account's signers must approve it.",
+        "opIndex": 6
+      }
+    ],
+    "completeness": "full"
+  }
+}
