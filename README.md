@@ -20,18 +20,21 @@ On the website, from the transaction alone:
 - **Account changes:** signers added, removed or reweighted, thresholds, master key weight and flags. Account merges are flagged as dangerous.
 - **Fee bumps, time bounds, sequence numbers and memos.**
 - **Claimable balances.** Balances with time conditions are marked as only partly explained.
-- **Calls to the Stellar Asset Contract for XLM:** transfers, approvals and admin functions. Approvals are flagged as dangerous.
+- **Calls to the Stellar Asset Contract:** transfers, approvals and admin functions. Approvals are flagged as dangerous. XLM is always named. An issued asset such as USDC is named when the transaction itself proves which asset the contract is: a transaction prepared for the network lists the trustlines it touches, and a token contract's address is derived from its asset, so the one can be checked against the other. A token with the same code from another issuer is shown with that issuer.
+- **Escrow contracts built with [Trustless Work](https://github.com/Trustless-Work/trustless-work-smart-escrow)** (single-release and multi-release, versions 1 and 2): deposits, milestone updates and approvals, releases, disputes and how they are settled, withdrawals of remaining funds, changes to the terms, and new escrows created through Trustless Work's deployer (with the new escrow's address, worked out from the transaction). The page shows the escrow's terms in full: amount, token, receiver, every role, the platform fee, and each milestone with the approvals it needs. A change to the terms or the milestones is flagged as dangerous, because it can change who gets paid, and so is a deposit into an escrow that has already been released or is in dispute. Each escrow is its own contract, so the page recognises Trustless Work's published interface, not its code: it always asks you to check that the contract ID is the escrow you expect.
+- **What each contract call authorises.** The page lists every authorisation entry and the calls it approves. A contract call counts as fully explained only when its entries approve exactly that call and, beneath it, only what the contract is known to need (for an escrow deposit, the token transfer of that deposit). An entry that approves more, such as a token transfer slipped in next to an approval, is flagged as dangerous: the contract being called could use it.
 - **Which threshold each part needs** (low, medium or high), for every account whose authority the transaction uses.
 
 The library (`packages/explainer`) does more when a program passes it account details it has looked up on the network:
 
 - the signature weight each account needs and the weight already signed;
 - a warning when a payment to an exchange that requires a memo (SEP-29) has none, or when the destination does not exist or has no trustline for the asset;
-- Stellar Asset Contract calls for issued assets such as USDC.
+- issued assets in Stellar Asset Contract calls that the transaction itself does not name (see above);
+- checks against an asset registry the program supplies (look-alikes of known assets, unverified issuers, issuers that can freeze balances or claw them back), for payments, token contract calls and escrow tokens.
 
 The website has no network access, so it shows none of these.
 
-The output is regression-tested against a **golden corpus** of 13 transactions in `packages/explainer/corpus/`. Any change in an explanation fails the tests until it is reviewed.
+The output is regression-tested against a **golden corpus** of 22 transactions in `packages/explainer/corpus/`. Any change in an explanation fails the tests until it is reviewed.
 
 ## Try it
 
@@ -62,9 +65,16 @@ This project is entered in **Build Your Bridge** (Stellar Chile, Stellar Türkiy
 
 **What existed before 8 December 2026.** Everything in the first commit of this repository: the decoder for classic operations and Stellar Asset Contract calls, the golden corpus, the money library, the web page and the Node server. It was written as part of a larger private project. On 7 December 2026 it was prepared for publication here: the StellarOS name and notices on the page, the root build files and this README.
 
-**What we are building during the hackathon** (every commit after the first one):
+**What we built during the hackathon** (every commit after the first one):
 
-- Explanations for escrow contracts built with [Trustless Work](https://docs.trustlesswork.com): what an escrow call funds, releases or disputes, and who can approve it.
+- Explanations for escrow contracts built with [Trustless Work](https://docs.trustlesswork.com) (see above), written from the source code of their [open-source contracts](https://github.com/Trustless-Work/trustless-work-smart-escrow). They are covered by 48 unit tests and 8 new corpus transactions: a deposit, a release, a dispute settlement, a change of terms, a new escrow, a call with the wrong shape (which stays "not fully explained"), a deposit into an escrow that has already been released, and an approval that carries a hidden token transfer. A dispute settlement shows each payout in the token's smallest unit, because the call does not say which token the escrow holds.
+- The authorisation check and the list of authorisations on the page (see above), for every contract call, not only escrows.
+- Naming issued assets such as USDC from the transaction's own footprint (see above), so a prepared USDC transfer is fully explained on the website with no network access. One more corpus transaction covers it.
+- The library's asset-registry checks now also cover Stellar Asset Contract calls and escrow tokens; before, they ran only for classic operations. One existing corpus transaction changed as a result: a USDC transfer whose registry says the issuer can freeze balances now carries that caution, as a USDC payment already did.
+- A second example on the page: a deposit into a Trustless Work escrow.
+
+**Still to come during the hackathon:**
+
 - US dollar values for amounts, from the [Reflector](https://reflector.network/docs) on-chain price oracle, shown next to the exact amounts and never instead of them. This will be opt-in: the page will ask a public Stellar server for prices, sending only which assets to price, never your transaction.
 
 **AI assistance.** Most of this code was written by an AI coding assistant (Claude, by Anthropic), directed and reviewed by the team.

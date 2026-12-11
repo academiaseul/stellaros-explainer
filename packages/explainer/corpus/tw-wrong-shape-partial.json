@@ -1,0 +1,96 @@
+{
+  "name": "tw-wrong-shape-partial",
+  "network": "testnet",
+  "input": {
+    "xdr": "AAAAAgAAAAAx8zItSSPTbEHBCb2wCZGTGHvtmZQgluSSaiTHfv0NLwAEk+AAAAAAAAAH0QAAAAEAAAAAAAAAAAAAAABqsUmQAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eEAAAANcmVsZWFzZV9mdW5kcwAAAAAAAAEAAAADAAAABwAAAAEAAAAAAAAAAAAAAAHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4QAAAA1yZWxlYXNlX2Z1bmRzAAAAAAAAAQAAAAMAAAAHAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGGoAAAAAA=",
+    "context": {
+      "now": 1790000000
+    }
+  },
+  "explanationHash": "22e98ec150407a300d455f803f665081e43a488a844ea59d00c361e810ef43bb",
+  "explanation": {
+    "version": "0.1.0",
+    "network": "testnet",
+    "txHash": "0d368cb0b6f462ffccd16cf890b32740c82714ce024b0ac87dab77ca5ed3d141",
+    "envelope": {
+      "kind": "transaction",
+      "source": {
+        "address": "GAY7GMRNJER5G3CBYEE33MAJSGJRQ67NTGKCBFXESJVCJR367UGS6MOR",
+        "kind": "account"
+      },
+      "maxFee": {
+        "stroops": "300000",
+        "xlm": "0.03"
+      },
+      "sequence": "2001",
+      "memo": {
+        "type": "none"
+      },
+      "preconditions": {
+        "maxTime": "2026-09-21T15:13:20.000Z"
+      },
+      "signatureCount": 0
+    },
+    "operations": [
+      {
+        "index": 0,
+        "type": "invokeHostFunction",
+        "source": {
+          "address": "GAY7GMRNJER5G3CBYEE33MAJSGJRQ67NTGKCBFXESJVCJR367UGS6MOR",
+          "kind": "account"
+        },
+        "sourceIsTxSource": true,
+        "threshold": "medium",
+        "summary": "Call function \"release_funds\" on contract CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ with 1 argument(s); carries 1 authorisation entry.",
+        "fields": {
+          "kind": "invoke_contract",
+          "contract": "CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ",
+          "function": "release_funds",
+          "args": [
+            7
+          ],
+          "auth": [
+            {
+              "credentials": {
+                "kind": "source_account"
+              },
+              "invocations": [
+                {
+                  "depth": 0,
+                  "kind": "call",
+                  "contract": "CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ",
+                  "function": "release_funds",
+                  "args": [
+                    7
+                  ],
+                  "understood": false
+                }
+              ]
+            }
+          ]
+        },
+        "fullyExplained": false
+      }
+    ],
+    "thresholds": [
+      {
+        "account": "GAY7GMRNJER5G3CBYEE33MAJSGJRQ67NTGKCBFXESJVCJR367UGS6MOR",
+        "required": "medium"
+      }
+    ],
+    "warnings": [
+      {
+        "code": "PARTIAL_EXPLANATION",
+        "severity": "danger",
+        "message": "Part of this transaction could not be fully explained. Do not sign unless you can verify it independently."
+      },
+      {
+        "code": "SOROBAN_CALL",
+        "severity": "caution",
+        "message": "Calls \"release_funds\" on contract CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ. This contract or part of its authorisation tree is not one the Explainer can fully interpret.",
+        "opIndex": 0
+      }
+    ],
+    "completeness": "partial"
+  }
+}

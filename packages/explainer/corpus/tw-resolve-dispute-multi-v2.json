@@ -1,0 +1,120 @@
+{
+  "name": "tw-resolve-dispute-multi-v2",
+  "network": "testnet",
+  "input": {
+    "xdr": "AAAAAgAAAABkwwgV/ybVxK/44RJ0o47W3QVTBJ2kwQNyqVdbendpCQAEk+AAAAAAAAAH0QAAAAEAAAAAAAAAAAAAAABqsUmQAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eEAAAAPcmVzb2x2ZV9kaXNwdXRlAAAAAAMAAAASAAAAAAAAAABkwwgV/ybVxK/44RJ0o47W3QVTBJ2kwQNyqVdbendpCQAAABAAAAABAAAAAQAAAAMAAAABAAAAEQAAAAEAAAACAAAAEgAAAAAAAAAAURw0oaLLUh3xa7JGuN6OeZfOI1x+drIqPXUDokgZ3YoAAAAKAAAAAAAAAAAAAAAAO5rKAAAAABIAAAAAAAAAADHevlXTfHInaLE3ExyqYIcICy4LYLlL14XRRXXPpJi8AAAACgAAAAAAAAAAAAAAAB3NZQAAAAABAAAAAAAAAAAAAAAB4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eEAAAAPcmVzb2x2ZV9kaXNwdXRlAAAAAAMAAAASAAAAAAAAAABkwwgV/ybVxK/44RJ0o47W3QVTBJ2kwQNyqVdbendpCQAAABAAAAABAAAAAQAAAAMAAAABAAAAEQAAAAEAAAACAAAAEgAAAAAAAAAAURw0oaLLUh3xa7JGuN6OeZfOI1x+drIqPXUDokgZ3YoAAAAKAAAAAAAAAAAAAAAAO5rKAAAAABIAAAAAAAAAADHevlXTfHInaLE3ExyqYIcICy4LYLlL14XRRXXPpJi8AAAACgAAAAAAAAAAAAAAAB3NZQAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYagAAAAAA==",
+    "context": {
+      "now": 1790000000
+    }
+  },
+  "explanationHash": "3f4d8ba272b8e4ba410fb1c9c693feb0a4420213b807b89b7fc8fcc992068a82",
+  "explanation": {
+    "version": "0.1.0",
+    "network": "testnet",
+    "txHash": "1584baa0e6738cb3000e2dfc7501de7e1c902cb7ad42756f73acc75678d0a4b7",
+    "envelope": {
+      "kind": "transaction",
+      "source": {
+        "address": "GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ",
+        "kind": "account"
+      },
+      "maxFee": {
+        "stroops": "300000",
+        "xlm": "0.03"
+      },
+      "sequence": "2001",
+      "memo": {
+        "type": "none"
+      },
+      "preconditions": {
+        "maxTime": "2026-09-21T15:13:20.000Z"
+      },
+      "signatureCount": 0
+    },
+    "operations": [
+      {
+        "index": 0,
+        "type": "invokeHostFunction",
+        "source": {
+          "address": "GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ",
+          "kind": "account"
+        },
+        "sourceIsTxSource": true,
+        "threshold": "medium",
+        "summary": "Dispute resolver GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ settles the dispute on milestone #1 of escrow CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ: 1000000000 base units to GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN; 500000000 base units to GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3",
+        "fields": {
+          "kind": "invoke_contract",
+          "contract": "CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ",
+          "function": "resolve_dispute",
+          "args": [
+            "GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ",
+            [
+              1
+            ],
+            {
+              "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN": "1000000000",
+              "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3": "500000000"
+            }
+          ],
+          "protocol": {
+            "name": "trustless_work_escrow",
+            "variant": "multi-release v2"
+          },
+          "auth": [
+            {
+              "credentials": {
+                "kind": "source_account"
+              },
+              "invocations": [
+                {
+                  "depth": 0,
+                  "kind": "call",
+                  "contract": "CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ",
+                  "function": "resolve_dispute",
+                  "args": [
+                    "GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ",
+                    [
+                      1
+                    ],
+                    {
+                      "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN": "1000000000",
+                      "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3": "500000000"
+                    }
+                  ],
+                  "understood": true,
+                  "protocol": {
+                    "name": "trustless_work_escrow",
+                    "variant": "multi-release v2"
+                  },
+                  "meaning": "Dispute resolver GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ settles the dispute on milestone #1 of escrow CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ: 1000000000 base units to GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN; 500000000 base units to GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3"
+                }
+              ]
+            }
+          ]
+        },
+        "fullyExplained": true
+      }
+    ],
+    "thresholds": [
+      {
+        "account": "GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ",
+        "required": "medium"
+      }
+    ],
+    "warnings": [
+      {
+        "code": "CONTRACT_INTERFACE_ONLY",
+        "severity": "caution",
+        "message": "Contract CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ is called with the Trustless Work escrow interface (multi-release v2). Offline, this page cannot confirm that it runs Trustless Work's code: check that CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ is the escrow you expect.",
+        "opIndex": 0
+      },
+      {
+        "code": "ESCROW_PAYOUT",
+        "severity": "caution",
+        "message": "Pays out escrow funds to the addresses in this operation: check each address and amount. Amounts are in the escrow token's smallest unit (for Stellar assets such as USDC, 10,000,000 units = 1), before Trustless Work's and the platform's fees.",
+        "opIndex": 0
+      }
+    ],
+    "completeness": "full"
+  }
+}
