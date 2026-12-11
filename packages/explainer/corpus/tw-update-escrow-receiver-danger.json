@@ -1,0 +1,284 @@
+{
+  "name": "tw-update-escrow-receiver-danger",
+  "network": "testnet",
+  "input": {
+    "xdr": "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",
+    "context": {
+      "now": 1790000000
+    }
+  },
+  "explanationHash": "f6cd4177a97e6c31cc79572a7e86c239de4c001cf53a58731cedec234b7f5494",
+  "explanation": {
+    "version": "0.1.0",
+    "network": "testnet",
+    "txHash": "28c18b4e0ea4d5ed9c3ae095bd2736d724693cd230df25d21e18ae28c44c12e2",
+    "envelope": {
+      "kind": "transaction",
+      "source": {
+        "address": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+        "kind": "account"
+      },
+      "maxFee": {
+        "stroops": "300000",
+        "xlm": "0.03"
+      },
+      "sequence": "2001",
+      "memo": {
+        "type": "none"
+      },
+      "preconditions": {
+        "maxTime": "2026-09-21T15:13:20.000Z"
+      },
+      "signatureCount": 0
+    },
+    "operations": [
+      {
+        "index": 0,
+        "type": "invokeHostFunction",
+        "source": {
+          "address": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+          "kind": "account"
+        },
+        "sourceIsTxSource": true,
+        "threshold": "medium",
+        "summary": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW replaces the terms of escrow CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ with the terms in this call (its milestones stay as stored): \"Logo design\": 5000000000 base units for GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+        "fields": {
+          "kind": "invoke_contract",
+          "contract": "CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ",
+          "function": "update_escrow",
+          "args": [
+            "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+            {
+              "amount": "5000000000",
+              "description": "Three logo concepts and one revision",
+              "dispute": {
+                "is_disputed": false,
+                "reason": "",
+                "resolved": false
+              },
+              "engagement_id": "ENG-42",
+              "milestones": [
+                {
+                  "approvals": {
+                    "approval_count": 0,
+                    "approved_by": [],
+                    "target": 1
+                  },
+                  "description": "Concepts",
+                  "evidence": "",
+                  "status": "pending"
+                },
+                {
+                  "approvals": {
+                    "approval_count": 0,
+                    "approved_by": [],
+                    "target": 1
+                  },
+                  "description": "Final files",
+                  "evidence": "",
+                  "status": "pending"
+                }
+              ],
+              "platform_fee": 150,
+              "receiver_memo": 0,
+              "released": false,
+              "roles": {
+                "admin": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+                "approvers": [
+                  "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN"
+                ],
+                "dispute_resolvers": [
+                  "GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ"
+                ],
+                "observers": [],
+                "platform": "GBJUOCLCKWFG4CBZAIVOMXDLE4R3GJ3S4XAML5DXNS4ONI7BBORPH6AS",
+                "receiver": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+                "release_signers": [
+                  "GAY7GMRNJER5G3CBYEE33MAJSGJRQ67NTGKCBFXESJVCJR367UGS6MOR"
+                ],
+                "service_providers": [
+                  "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3"
+                ]
+              },
+              "title": "Logo design",
+              "trustline": {
+                "address": "CBS7O4K3GAOG7JMNKPOY5DIM7MVTEOISF4OLYXDPUCKAAFHQZKQHLLCM"
+              }
+            }
+          ],
+          "protocol": {
+            "name": "trustless_work_escrow",
+            "variant": "single-release v2"
+          },
+          "escrow": {
+            "kind": "single-release",
+            "version": "v2",
+            "title": "Logo design",
+            "engagementId": "ENG-42",
+            "description": "Three logo concepts and one revision",
+            "token": "CBS7O4K3GAOG7JMNKPOY5DIM7MVTEOISF4OLYXDPUCKAAFHQZKQHLLCM",
+            "total": "5000000000 base units",
+            "roles": {
+              "approvers": [
+                "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN"
+              ],
+              "serviceProviders": [
+                "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3"
+              ],
+              "releaseSigners": [
+                "GAY7GMRNJER5G3CBYEE33MAJSGJRQ67NTGKCBFXESJVCJR367UGS6MOR"
+              ],
+              "disputeResolvers": [
+                "GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ"
+              ],
+              "platform": "GBJUOCLCKWFG4CBZAIVOMXDLE4R3GJ3S4XAML5DXNS4ONI7BBORPH6AS",
+              "receiver": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+              "admin": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+              "observers": []
+            },
+            "platformFee": "1.5%",
+            "milestones": [],
+            "receiverMemo": 0,
+            "state": [],
+            "milestonesKept": true
+          },
+          "auth": [
+            {
+              "credentials": {
+                "kind": "source_account"
+              },
+              "invocations": [
+                {
+                  "depth": 0,
+                  "kind": "call",
+                  "contract": "CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ",
+                  "function": "update_escrow",
+                  "args": [
+                    "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+                    {
+                      "amount": "5000000000",
+                      "description": "Three logo concepts and one revision",
+                      "dispute": {
+                        "is_disputed": false,
+                        "reason": "",
+                        "resolved": false
+                      },
+                      "engagement_id": "ENG-42",
+                      "milestones": [
+                        {
+                          "approvals": {
+                            "approval_count": 0,
+                            "approved_by": [],
+                            "target": 1
+                          },
+                          "description": "Concepts",
+                          "evidence": "",
+                          "status": "pending"
+                        },
+                        {
+                          "approvals": {
+                            "approval_count": 0,
+                            "approved_by": [],
+                            "target": 1
+                          },
+                          "description": "Final files",
+                          "evidence": "",
+                          "status": "pending"
+                        }
+                      ],
+                      "platform_fee": 150,
+                      "receiver_memo": 0,
+                      "released": false,
+                      "roles": {
+                        "admin": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+                        "approvers": [
+                          "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN"
+                        ],
+                        "dispute_resolvers": [
+                          "GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ"
+                        ],
+                        "observers": [],
+                        "platform": "GBJUOCLCKWFG4CBZAIVOMXDLE4R3GJ3S4XAML5DXNS4ONI7BBORPH6AS",
+                        "receiver": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+                        "release_signers": [
+                          "GAY7GMRNJER5G3CBYEE33MAJSGJRQ67NTGKCBFXESJVCJR367UGS6MOR"
+                        ],
+                        "service_providers": [
+                          "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3"
+                        ]
+                      },
+                      "title": "Logo design",
+                      "trustline": {
+                        "address": "CBS7O4K3GAOG7JMNKPOY5DIM7MVTEOISF4OLYXDPUCKAAFHQZKQHLLCM"
+                      }
+                    }
+                  ],
+                  "understood": true,
+                  "protocol": {
+                    "name": "trustless_work_escrow",
+                    "variant": "single-release v2"
+                  },
+                  "escrow": {
+                    "kind": "single-release",
+                    "version": "v2",
+                    "title": "Logo design",
+                    "engagementId": "ENG-42",
+                    "description": "Three logo concepts and one revision",
+                    "token": "CBS7O4K3GAOG7JMNKPOY5DIM7MVTEOISF4OLYXDPUCKAAFHQZKQHLLCM",
+                    "total": "5000000000 base units",
+                    "roles": {
+                      "approvers": [
+                        "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN"
+                      ],
+                      "serviceProviders": [
+                        "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3"
+                      ],
+                      "releaseSigners": [
+                        "GAY7GMRNJER5G3CBYEE33MAJSGJRQ67NTGKCBFXESJVCJR367UGS6MOR"
+                      ],
+                      "disputeResolvers": [
+                        "GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ"
+                      ],
+                      "platform": "GBJUOCLCKWFG4CBZAIVOMXDLE4R3GJ3S4XAML5DXNS4ONI7BBORPH6AS",
+                      "receiver": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+                      "admin": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+                      "observers": []
+                    },
+                    "platformFee": "1.5%",
+                    "milestones": [],
+                    "receiverMemo": 0,
+                    "state": [],
+                    "milestonesKept": true
+                  },
+                  "meaning": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW replaces the terms of escrow CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ with the terms in this call (its milestones stay as stored): \"Logo design\": 5000000000 base units for GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW"
+                }
+              ]
+            }
+          ]
+        },
+        "fullyExplained": true
+      }
+    ],
+    "thresholds": [
+      {
+        "account": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+        "required": "medium"
+      }
+    ],
+    "warnings": [
+      {
+        "code": "ESCROW_TERMS_CHANGE",
+        "severity": "danger",
+        "message": "Replaces the terms of escrow CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ: its roles, receiver, amount, token and fee. Its milestones stay as stored. Check every role and amount against what was agreed: whoever is named as receiver gets the funds. Once the escrow has been funded, the contract refuses any change.",
+        "opIndex": 0
+      },
+      {
+        "code": "CONTRACT_INTERFACE_ONLY",
+        "severity": "caution",
+        "message": "Contract CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ is called with the Trustless Work escrow interface (single-release v2). Offline, this page cannot confirm that it runs Trustless Work's code: check that CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ is the escrow you expect.",
+        "opIndex": 0
+      }
+    ],
+    "completeness": "full"
+  }
+}

@@ -35,10 +35,21 @@ import {
   type ThresholdRequirement,
   type Warning,
 } from './types.js';
-import { explainHostFunction, sacRegistry, type SacMap } from './soroban.js';
+import { explainHostFunction, footprintAssets, sacRegistry, type SacMap } from './soroban.js';
 
 export * from './types.js';
-export { sacRegistry, type AuthEntryView, type InvocationView } from './soroban.js';
+export { footprintAssets, sacRegistry, type AuthEntryView, type InvocationView } from './soroban.js';
+export {
+  deployedContract,
+  parseEscrow,
+  trustlessWorkCall,
+  type CallContext,
+  type EscrowMilestone,
+  type EscrowRoles,
+  type EscrowTerms,
+  type ExpectedSubCall,
+  type TrustlessWorkCall,
+} from './trustless-work.js';
 
 export const NETWORK_PASSPHRASES: Record<NetworkName, string> = {
   mainnet: Networks.PUBLIC,
@@ -77,7 +88,7 @@ export function explain(input: { xdr: string; network: NetworkName; context?: Ex
   const tx: Transaction = parsed instanceof FeeBumpTransaction ? parsed.innerTransaction : parsed;
   const txSource = addressView(tx.source);
 
-  const env: OpEnv = { sacs: sacRegistry(passphrase, ctx.assets), sorobanAuth: [] };
+  const env: OpEnv = { sacs: sacRegistry(passphrase, ctx.assets, footprintAssets(tx)), sorobanAuth: [], passphrase };
   const operations = tx.operations.map((op, index) => explainOperation(op, index, tx, ctx, warnings, env));
 
   // --- envelope-level checks -----------------------------------------------------------------
@@ -190,6 +201,7 @@ export function canonicalJson(value: unknown): string {
 interface OpEnv {
   sacs: SacMap;
   sorobanAuth: string[];
+  passphrase: string;
 }
 
 function explainOperation(op: OperationRecord, index: number, tx: Transaction, ctx: ExplainContext, warnings: Warning[], env: OpEnv): OpExplanation {
@@ -413,8 +425,9 @@ function explainOperation(op: OperationRecord, index: number, tx: Transaction, c
         { liquidityPoolId: op.liquidityPoolId, amount: amt(op.amount), minAmountA: amt(op.minAmountA), minAmountB: amt(op.minAmountB) },
       );
     case 'invokeHostFunction': {
-      const r = explainHostFunction(op, env.sacs, warn);
+      const r = explainHostFunction(op, env.sacs, warn, env.passphrase);
       env.sorobanAuth.push(...r.authAddresses);
+      for (const asset of r.assets) assetChecks(asset, index, ctx, warn);
       return done(r.threshold, r.summary, r.fields, r.fullyExplained);
     }
     case 'extendFootprintTtl':

@@ -23,6 +23,7 @@ import {
   type Transaction,
 } from '@stellar/stellar-sdk';
 import { explain, explanationHash, type ExplainContext } from '../src/index.js';
+import * as tw from './tw-fixtures.js';
 
 const kp = (n: number) => Keypair.fromRawEd25519Seed(Buffer.alloc(32, n));
 const vault = kp(1);
@@ -185,6 +186,99 @@ const cases: { name: string; build: () => Transaction | ReturnType<typeof Transa
       return bounded(builder(vault.publicKey(), '1000', '200000').addOperation(Operation.invokeContractFunction({ contract: sac, function: 'transfer', args, auth }))).build();
     },
     context: baseCtx,
+  },
+  // --- Trustless Work escrows (no account context: everything below comes from the bytes) ---
+  {
+    name: 'tw-fund-escrow-single-v2',
+    build: () =>
+      tw.escrowTx({
+        fn: 'fund_escrow',
+        args: [tw.sv.addr(tw.who.funder.publicKey()), tw.escrowSingleV2(), tw.sv.i128(5_000_000_000n)],
+        subs: [tw.tokenTransfer(tw.who.funder.publicKey(), tw.ESCROW, 5_000_000_000n)],
+        trustlines: [{ account: tw.who.funder.publicKey(), asset: tw.USDC }],
+      }),
+  },
+  {
+    name: 'tw-approve-and-release-v2',
+    build: () =>
+      tw.escrowTx({ fn: 'approve_and_release_milestones', source: tw.who.approver, args: [tw.sv.addr(tw.who.approver.publicKey()), tw.sv.indices([0, 1])] }),
+  },
+  {
+    name: 'tw-resolve-dispute-multi-v2',
+    build: () =>
+      tw.escrowTx({
+        fn: 'resolve_dispute',
+        source: tw.who.resolver,
+        args: [
+          tw.sv.addr(tw.who.resolver.publicKey()),
+          tw.sv.indices([1]),
+          tw.sv.payouts([
+            [tw.who.approver.publicKey(), 1_000_000_000n],
+            [tw.who.provider.publicKey(), 500_000_000n],
+          ]),
+        ],
+      }),
+  },
+  {
+    name: 'tw-update-escrow-receiver-danger',
+    build: () =>
+      tw.escrowTx({ fn: 'update_escrow', source: tw.who.admin, args: [tw.sv.addr(tw.who.admin.publicKey()), tw.escrowSingleV2({ receiver: tw.who.admin.publicKey() })] }),
+  },
+  {
+    name: 'tw-deploy-multi-release-v2',
+    build: () =>
+      tw.escrowTx({
+        fn: 'tw_new_multi_release_escrow',
+        contract: tw.DEPLOYER,
+        args: [
+          tw.sv.addr(tw.who.funder.publicKey()),
+          tw.sv.bytes(tw.WASM_HASH),
+          tw.sv.bytes(tw.SALT),
+          tw.sv.sym('initialize_escrow'),
+          tw.sv.vec([tw.escrowMultiV2()]),
+          // the new escrow's constructor: (admin who sets it up, approved code hash)
+          tw.sv.vec([tw.sv.addr(tw.who.funder.publicKey()), tw.sv.bytes(tw.WASM_HASH)]),
+        ],
+        // the signer is that admin, so setting up the new escrow is part of the signer's authorisation
+        subs: [tw.invocation(tw.NEW_ESCROW, 'initialize_escrow', [tw.escrowMultiV2()])],
+      }),
+  },
+  {
+    // An approval that also carries an authorisation for a USDC transfer to someone else.
+    name: 'tw-hidden-transfer-auth-danger',
+    build: () =>
+      tw.escrowTx({
+        fn: 'approve_milestones',
+        source: tw.who.approver,
+        args: [tw.sv.indices([0]), tw.sv.addr(tw.who.approver.publicKey())],
+        extraAuth: [tw.tokenTransfer(tw.who.approver.publicKey(), tw.who.admin.publicKey(), 1_000_000_000_000n)],
+        trustlines: [{ account: tw.who.approver.publicKey(), asset: tw.USDC }],
+      }),
+  },
+  {
+    // A deposit into an escrow that has already been released: only a dispute resolver can move it.
+    name: 'tw-fund-released-escrow-danger',
+    build: () =>
+      tw.escrowTx({
+        fn: 'fund_escrow',
+        args: [tw.sv.addr(tw.who.funder.publicKey()), tw.escrowSingleV2({ released: true }), tw.sv.i128(5_000_000_000n)],
+        subs: [tw.tokenTransfer(tw.who.funder.publicKey(), tw.ESCROW, 5_000_000_000n)],
+        trustlines: [{ account: tw.who.funder.publicKey(), asset: tw.USDC }],
+      }),
+  },
+  {
+    name: 'tw-wrong-shape-partial',
+    build: () => tw.escrowTx({ fn: 'release_funds', source: tw.who.releaser, args: [tw.sv.u32(7)] }),
+  },
+  {
+    name: 'sac-transfer-usdc-footprint-no-context',
+    build: () =>
+      tw.escrowTx({
+        fn: 'transfer',
+        contract: tw.USDC_SAC,
+        args: [tw.sv.addr(tw.who.funder.publicKey()), tw.sv.addr(tw.who.receiver.publicKey()), tw.sv.i128(12_500_000n)],
+        trustlines: [{ account: tw.who.funder.publicKey(), asset: tw.USDC }],
+      }),
   },
 ];
 

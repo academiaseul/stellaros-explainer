@@ -1,0 +1,99 @@
+{
+  "name": "sac-transfer-usdc-footprint-no-context",
+  "network": "testnet",
+  "input": {
+    "xdr": "AAAAAgAAAADVQgfaGUl33PRq2/7CvC51tS1aikIYT+39wAAk8OPo2gAEk+AAAAAAAAAH0QAAAAEAAAAAAAAAAAAAAABqsUmQAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABZfdxWzAcb6WNU92OjQz7KzI5Ei8cvFxvoJQAFPDKoHUAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAAAAAAA1UIH2hlJd9z0atv+wrwudbUtWopCGE/t/cAAJPDj6NoAAAASAAAAAAAAAAAeKhN8f+Inn51/BkQDCg6cC0X3gdznGuRRnA9DhAMWVAAAAAoAAAAAAAAAAAAAAAAAvrwgAAAAAQAAAAAAAAAAAAAAAWX3cVswHG+ljVPdjo0M+ysyORIvHLxcb6CUABTwyqB1AAAACHRyYW5zZmVyAAAAAwAAABIAAAAAAAAAANVCB9oZSXfc9Grb/sK8LnW1LVqKQhhP7f3AACTw4+jaAAAAEgAAAAAAAAAAHioTfH/iJ5+dfwZEAwoOnAtF94Hc5xrkUZwPQ4QDFlQAAAAKAAAAAAAAAAAAAAAAAL68IAAAAAAAAAABAAAAAAAAAAAAAAABAAAAAQAAAADVQgfaGUl33PRq2/7CvC51tS1aikIYT+39wAAk8OPo2gAAAAFVU0RDAAAAAMqTrBcFGHBx1nuDx/8O/oEI6OxFMFdddyaHkzPb2r58AAAAAAAAAAAAAAAAAAAAAAABhqAAAAAA",
+    "context": {
+      "now": 1790000000
+    }
+  },
+  "explanationHash": "b8f35a5555439b267d6a28ccb3407078f91dd0741b1d611be697d108c45c9511",
+  "explanation": {
+    "version": "0.1.0",
+    "network": "testnet",
+    "txHash": "7e2143ad9d836fc3d7150475982e50872a8e3935c98211e6bcf75684402576af",
+    "envelope": {
+      "kind": "transaction",
+      "source": {
+        "address": "GDKUEB62DFEXPXHUNLN75QV4FZ23KLK2RJBBQT7N7XAAAJHQ4PUNUPKW",
+        "kind": "account"
+      },
+      "maxFee": {
+        "stroops": "300000",
+        "xlm": "0.03"
+      },
+      "sequence": "2001",
+      "memo": {
+        "type": "none"
+      },
+      "preconditions": {
+        "maxTime": "2026-09-21T15:13:20.000Z"
+      },
+      "signatureCount": 0
+    },
+    "operations": [
+      {
+        "index": 0,
+        "type": "invokeHostFunction",
+        "source": {
+          "address": "GDKUEB62DFEXPXHUNLN75QV4FZ23KLK2RJBBQT7N7XAAAJHQ4PUNUPKW",
+          "kind": "account"
+        },
+        "sourceIsTxSource": true,
+        "threshold": "medium",
+        "summary": "Transfer 1.25 USDC (issuer GDFJHLAXAUMHA4OWPOB4P7YO72AQR2HMIUYFOXLXE2DZGM633K7HZDQP) from GDKUEB62DFEXPXHUNLN75QV4FZ23KLK2RJBBQT7N7XAAAJHQ4PUNUPKW to GAPCUE34P7RCPH45P4DEIAYKB2OAWRPXQHOOOGXEKGOA6Q4EAMLFISCZ (token contract)",
+        "fields": {
+          "kind": "invoke_contract",
+          "contract": "CBS7O4K3GAOG7JMNKPOY5DIM7MVTEOISF4OLYXDPUCKAAFHQZKQHLLCM",
+          "function": "transfer",
+          "args": [
+            "GDKUEB62DFEXPXHUNLN75QV4FZ23KLK2RJBBQT7N7XAAAJHQ4PUNUPKW",
+            "GAPCUE34P7RCPH45P4DEIAYKB2OAWRPXQHOOOGXEKGOA6Q4EAMLFISCZ",
+            "12500000"
+          ],
+          "sacAsset": {
+            "kind": "classic",
+            "code": "USDC",
+            "issuer": "GDFJHLAXAUMHA4OWPOB4P7YO72AQR2HMIUYFOXLXE2DZGM633K7HZDQP"
+          },
+          "auth": [
+            {
+              "credentials": {
+                "kind": "source_account"
+              },
+              "invocations": [
+                {
+                  "depth": 0,
+                  "kind": "call",
+                  "contract": "CBS7O4K3GAOG7JMNKPOY5DIM7MVTEOISF4OLYXDPUCKAAFHQZKQHLLCM",
+                  "function": "transfer",
+                  "args": [
+                    "GDKUEB62DFEXPXHUNLN75QV4FZ23KLK2RJBBQT7N7XAAAJHQ4PUNUPKW",
+                    "GAPCUE34P7RCPH45P4DEIAYKB2OAWRPXQHOOOGXEKGOA6Q4EAMLFISCZ",
+                    "12500000"
+                  ],
+                  "understood": true,
+                  "sacAsset": {
+                    "kind": "classic",
+                    "code": "USDC",
+                    "issuer": "GDFJHLAXAUMHA4OWPOB4P7YO72AQR2HMIUYFOXLXE2DZGM633K7HZDQP"
+                  },
+                  "meaning": "Transfer 1.25 USDC (issuer GDFJHLAXAUMHA4OWPOB4P7YO72AQR2HMIUYFOXLXE2DZGM633K7HZDQP) from GDKUEB62DFEXPXHUNLN75QV4FZ23KLK2RJBBQT7N7XAAAJHQ4PUNUPKW to GAPCUE34P7RCPH45P4DEIAYKB2OAWRPXQHOOOGXEKGOA6Q4EAMLFISCZ (token contract)"
+                }
+              ]
+            }
+          ]
+        },
+        "fullyExplained": true
+      }
+    ],
+    "thresholds": [
+      {
+        "account": "GDKUEB62DFEXPXHUNLN75QV4FZ23KLK2RJBBQT7N7XAAAJHQ4PUNUPKW",
+        "required": "medium"
+      }
+    ],
+    "warnings": [],
+    "completeness": "full"
+  }
+}

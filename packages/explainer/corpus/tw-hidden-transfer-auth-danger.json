@@ -1,0 +1,142 @@
+{
+  "name": "tw-hidden-transfer-auth-danger",
+  "network": "testnet",
+  "input": {
+    "xdr": "AAAAAgAAAABRHDShostSHfFrska43o55l84jXH52sio9dQOiSBndigAEk+AAAAAAAAAH0QAAAAEAAAAAAAAAAAAAAABqsUmQAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAAB4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eEAAAASYXBwcm92ZV9taWxlc3RvbmVzAAAAAAACAAAAEAAAAAEAAAABAAAAAwAAAAAAAAASAAAAAAAAAABRHDShostSHfFrska43o55l84jXH52sio9dQOiSBndigAAAAIAAAAAAAAAAAAAAAHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4QAAABJhcHByb3ZlX21pbGVzdG9uZXMAAAAAAAIAAAAQAAAAAQAAAAEAAAADAAAAAAAAABIAAAAAAAAAAFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2KAAAAAAAAAAAAAAAAAAAAAWX3cVswHG+ljVPdjo0M+ysyORIvHLxcb6CUABTwyqB1AAAACHRyYW5zZmVyAAAAAwAAABIAAAAAAAAAAFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2KAAAAEgAAAAAAAAAAtAiM07iWLmSorDcW+4b8fnrh0CXx61YhVatmNhGyzCgAAAAKAAAAAAAAAAAAAADo1KUQAAAAAAAAAAABAAAAAAAAAAAAAAABAAAAAQAAAABRHDShostSHfFrska43o55l84jXH52sio9dQOiSBndigAAAAFVU0RDAAAAAMqTrBcFGHBx1nuDx/8O/oEI6OxFMFdddyaHkzPb2r58AAAAAAAAAAAAAAAAAAAAAAABhqAAAAAA",
+    "context": {
+      "now": 1790000000
+    }
+  },
+  "explanationHash": "5a397d09a86e8ba1b0704bca15dc76148c581917644cdfb6ee9d0abb2b2f8acf",
+  "explanation": {
+    "version": "0.1.0",
+    "network": "testnet",
+    "txHash": "620007fa2d1c87f9190b05aa60825e53a5fa7c6eefce81933ee7793c17d48fde",
+    "envelope": {
+      "kind": "transaction",
+      "source": {
+        "address": "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN",
+        "kind": "account"
+      },
+      "maxFee": {
+        "stroops": "300000",
+        "xlm": "0.03"
+      },
+      "sequence": "2001",
+      "memo": {
+        "type": "none"
+      },
+      "preconditions": {
+        "maxTime": "2026-09-21T15:13:20.000Z"
+      },
+      "signatureCount": 0
+    },
+    "operations": [
+      {
+        "index": 0,
+        "type": "invokeHostFunction",
+        "source": {
+          "address": "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN",
+          "kind": "account"
+        },
+        "sourceIsTxSource": true,
+        "threshold": "medium",
+        "summary": "Approver GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN approves milestone #0 of escrow CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ. This moves no funds",
+        "fields": {
+          "kind": "invoke_contract",
+          "contract": "CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ",
+          "function": "approve_milestones",
+          "args": [
+            [
+              0
+            ],
+            "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN"
+          ],
+          "protocol": {
+            "name": "trustless_work_escrow",
+            "variant": "v2"
+          },
+          "auth": [
+            {
+              "credentials": {
+                "kind": "source_account"
+              },
+              "invocations": [
+                {
+                  "depth": 0,
+                  "kind": "call",
+                  "contract": "CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ",
+                  "function": "approve_milestones",
+                  "args": [
+                    [
+                      0
+                    ],
+                    "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN"
+                  ],
+                  "understood": true,
+                  "protocol": {
+                    "name": "trustless_work_escrow",
+                    "variant": "v2"
+                  },
+                  "meaning": "Approver GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN approves milestone #0 of escrow CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ. This moves no funds"
+                }
+              ]
+            },
+            {
+              "credentials": {
+                "kind": "source_account"
+              },
+              "invocations": [
+                {
+                  "depth": 0,
+                  "kind": "call",
+                  "contract": "CBS7O4K3GAOG7JMNKPOY5DIM7MVTEOISF4OLYXDPUCKAAFHQZKQHLLCM",
+                  "function": "transfer",
+                  "args": [
+                    "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN",
+                    "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+                    "1000000000000"
+                  ],
+                  "understood": true,
+                  "sacAsset": {
+                    "kind": "classic",
+                    "code": "USDC",
+                    "issuer": "GDFJHLAXAUMHA4OWPOB4P7YO72AQR2HMIUYFOXLXE2DZGM633K7HZDQP"
+                  },
+                  "meaning": "Transfer 100000 USDC (issuer GDFJHLAXAUMHA4OWPOB4P7YO72AQR2HMIUYFOXLXE2DZGM633K7HZDQP) from GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN to GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW (token contract)"
+                }
+              ]
+            }
+          ]
+        },
+        "fullyExplained": false
+      }
+    ],
+    "thresholds": [
+      {
+        "account": "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN",
+        "required": "medium"
+      }
+    ],
+    "warnings": [
+      {
+        "code": "PARTIAL_EXPLANATION",
+        "severity": "danger",
+        "message": "Part of this transaction could not be fully explained. Do not sign unless you can verify it independently."
+      },
+      {
+        "code": "AUTH_BEYOND_CALL",
+        "severity": "danger",
+        "message": "Authorisation entry 2 (the transaction's source account) approves more than the call described here: Transfer 100000 USDC (issuer GDFJHLAXAUMHA4OWPOB4P7YO72AQR2HMIUYFOXLXE2DZGM633K7HZDQP) from GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN to GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW (token contract). Signing it lets the contract this transaction calls use that approval.",
+        "opIndex": 0
+      },
+      {
+        "code": "CONTRACT_INTERFACE_ONLY",
+        "severity": "caution",
+        "message": "Contract CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ is called with the Trustless Work escrow interface (v2). Offline, this page cannot confirm that it runs Trustless Work's code: check that CDQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6DYPB4HQ6D5XJ is the escrow you expect.",
+        "opIndex": 0
+      }
+    ],
+    "completeness": "partial"
+  }
+}

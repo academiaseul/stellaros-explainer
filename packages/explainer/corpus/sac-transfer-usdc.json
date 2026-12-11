@@ -55,7 +55,7 @@
       ]
     }
   },
-  "explanationHash": "8a2c5f2f9fb343cc452a38b4c8c29002d5eca7cd701b2bbaaae638c60007124d",
+  "explanationHash": "4a62c77943ef09cfb29aa317fdde08cd754d5c870becfbd40a128cfa1cb4677b",
   "explanation": {
     "version": "0.1.0",
     "network": "testnet",
@@ -143,7 +143,14 @@
         "weightPresent": 0
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "code": "ASSET_REVOCABLE",
+        "severity": "caution",
+        "message": "The issuer of USDC can freeze holders' balances.",
+        "opIndex": 0
+      }
+    ],
     "completeness": "full"
   }
 }

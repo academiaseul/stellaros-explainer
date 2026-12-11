@@ -5,7 +5,20 @@
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { Account, Asset, Keypair, Memo, Networks, Operation, TransactionBuilder } from '@stellar/stellar-sdk';
+import {
+  Account,
+  Address,
+  Asset,
+  Keypair,
+  Memo,
+  Networks,
+  Operation,
+  SorobanDataBuilder,
+  StrKey,
+  TransactionBuilder,
+  nativeToScVal,
+  xdr,
+} from '@stellar/stellar-sdk';
 
 const OUT = 'static-dist';
 mkdirSync(OUT, { recursive: true });
@@ -34,15 +47,79 @@ const example = new TransactionBuilder(new Account(kp(1).publicKey(), '1000'), {
   .build()
   .toXDR();
 
+// A deterministic Trustless Work example: 500 USDC deposited into a single-release (v2) escrow.
+// Its footprint names the funder's USDC trustline, as a simulated transaction's would, so the
+// page can name the token without any network access.
+const usdc = new Asset('USDC', kp(4).publicKey());
+const usdcSac = usdc.contractId(Networks.TESTNET);
+const escrowId = StrKey.encodeContract(Buffer.alloc(32, 0xe1));
+const funder = kp(21).publicKey();
+const amount = 5_000_000_000n;
+const sv = {
+  addr: (s: string) => new Address(s).toScVal(),
+  u32: (n: number) => xdr.ScVal.scvU32(n),
+  i128: (n: bigint) => nativeToScVal(n, { type: 'i128' }),
+  str: (s: string) => xdr.ScVal.scvString(s),
+  bool: (b: boolean) => xdr.ScVal.scvBool(b),
+  vec: (items: xdr.ScVal[]) => xdr.ScVal.scvVec(items),
+  struct: (fields: Record<string, xdr.ScVal>) =>
+    xdr.ScVal.scvMap(Object.keys(fields).sort().map((k) => new xdr.ScMapEntry({ key: xdr.ScVal.scvSymbol(k), val: fields[k] as xdr.ScVal }))),
+};
+const one = (n: number) => sv.vec([sv.addr(kp(n).publicKey())]);
+const milestone = (d: string) =>
+  sv.struct({ description: sv.str(d), status: sv.str('pending'), evidence: sv.str(''), approvals: sv.struct({ target: sv.u32(1), approval_count: sv.u32(0), approved_by: sv.vec([]) }) });
+const terms = sv.struct({
+  engagement_id: sv.str('LOGO-2026-17'),
+  title: sv.str('Logo design'),
+  roles: sv.struct({ approvers: one(22), service_providers: one(23), platform: sv.addr(kp(24).publicKey()), release_signers: one(25), dispute_resolvers: one(26), receiver: sv.addr(kp(27).publicKey()), admin: sv.addr(kp(28).publicKey()), observers: sv.vec([]) }),
+  description: sv.str('Three logo concepts and one revision'),
+  amount: sv.i128(amount),
+  platform_fee: sv.u32(150),
+  milestones: sv.vec([milestone('Concepts'), milestone('Final files')]),
+  dispute: sv.struct({ is_disputed: sv.bool(false), reason: sv.str(''), resolved: sv.bool(false) }),
+  released: sv.bool(false),
+  trustline: sv.struct({ address: sv.addr(usdcSac) }),
+  receiver_memo: sv.u32(0),
+});
+const invoke = (contract: string, fn: string, args: xdr.ScVal[], subs: xdr.SorobanAuthorizedInvocation[] = []) =>
+  new xdr.SorobanAuthorizedInvocation({
+    function: xdr.SorobanAuthorizedFunction.sorobanAuthorizedFunctionTypeContractFn(new xdr.InvokeContractArgs({ contractAddress: new Address(contract).toScAddress(), functionName: fn, args })),
+    subInvocations: subs,
+  });
+const fundArgs = [sv.addr(funder), terms, sv.i128(amount)];
+const escrowExample = new TransactionBuilder(new Account(funder, '2000'), { fee: '200000', networkPassphrase: Networks.TESTNET })
+  .addOperation(
+    Operation.invokeContractFunction({
+      contract: escrowId,
+      function: 'fund_escrow',
+      args: fundArgs,
+      auth: [
+        new xdr.SorobanAuthorizationEntry({
+          credentials: xdr.SorobanCredentials.sorobanCredentialsSourceAccount(),
+          rootInvocation: invoke(escrowId, 'fund_escrow', fundArgs, [invoke(usdcSac, 'transfer', [sv.addr(funder), sv.addr(escrowId), sv.i128(amount)])]),
+        }),
+      ],
+    }),
+  )
+  .setSorobanData(
+    new SorobanDataBuilder()
+      .setReadWrite([xdr.LedgerKey.trustline(new xdr.LedgerKeyTrustLine({ accountId: Keypair.fromPublicKey(funder).xdrAccountId(), asset: usdc.toTrustLineXDRObject() }))])
+      .setResourceFee(100_000)
+      .build(),
+  )
+  .setTimebounds(0, 1_893_456_000) // 2030-01-01
+  .build()
+  .toXDR();
+
 let html = readFileSync('public/index.html', 'utf8');
 html = html
   .replace('<script src="/app.js" defer></script>', `<script src="/app.js" integrity="${sri}" crossorigin="anonymous" defer></script>`)
   .replace('Nothing is signed, submitted or stored. No wallet connection.', 'Decoded entirely in your browser. Nothing is sent anywhere, signed or stored.')
   .replace(
     '<p id="error" class="error" role="alert" hidden></p>',
-    `<p class="hint" style="margin:10px 0 0">No transaction handy? <a href="#" id="example" data-xdr="${example}">Try an example</a> (a USDC payment between made-up accounts).</p>\n    <p id="error" class="error" role="alert" hidden></p>`,
+    `<p class="hint" style="margin:10px 0 0">No transaction handy? Try an example: <a href="#" id="example" data-xdr="${example}">a USDC payment</a> or <a href="#" id="example-escrow" data-xdr="${escrowExample}">a deposit into a Trustless Work escrow</a> (made-up accounts on testnet).</p>\n    <p id="error" class="error" role="alert" hidden></p>`,
   );
-if (!html.includes(sri) || !html.includes('id="example"')) throw new Error('index.html template changed; update build-static.ts');
+if (!html.includes(sri) || !html.includes('id="example"') || !html.includes('id="example-escrow"')) throw new Error('index.html template changed; update build-static.ts');
 writeFileSync(`${OUT}/index.html`, html);
 
 const csp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";

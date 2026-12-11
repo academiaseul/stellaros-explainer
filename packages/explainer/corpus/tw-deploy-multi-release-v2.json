@@ -1,0 +1,468 @@
+{
+  "name": "tw-deploy-multi-release-v2",
+  "network": "testnet",
+  "input": {
+    "xdr": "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",
+    "context": {
+      "now": 1790000000
+    }
+  },
+  "explanationHash": "a97d3d45865657fdd45502a4876d380dd513d062d56f3d0dd4dff484e78abb3a",
+  "explanation": {
+    "version": "0.1.0",
+    "network": "testnet",
+    "txHash": "71ab91e56815de3f4bbfeac3df7bb3a7d19280ea9a8fb15985fe8aab6bac2198",
+    "envelope": {
+      "kind": "transaction",
+      "source": {
+        "address": "GDKUEB62DFEXPXHUNLN75QV4FZ23KLK2RJBBQT7N7XAAAJHQ4PUNUPKW",
+        "kind": "account"
+      },
+      "maxFee": {
+        "stroops": "300000",
+        "xlm": "0.03"
+      },
+      "sequence": "2001",
+      "memo": {
+        "type": "none"
+      },
+      "preconditions": {
+        "maxTime": "2026-09-21T15:13:20.000Z"
+      },
+      "signatureCount": 0
+    },
+    "operations": [
+      {
+        "index": 0,
+        "type": "invokeHostFunction",
+        "source": {
+          "address": "GDKUEB62DFEXPXHUNLN75QV4FZ23KLK2RJBBQT7N7XAAAJHQ4PUNUPKW",
+          "kind": "account"
+        },
+        "sourceIsTxSource": true,
+        "threshold": "medium",
+        "summary": "GDKUEB62DFEXPXHUNLN75QV4FZ23KLK2RJBBQT7N7XAAAJHQ4PUNUPKW deploys a new multi-release escrow contract, CCWHBQDL6E3OPQMNF5PY5DCSHITCZBJBCMBNZOGRO6PZA6VZGZWC2JGG, from code hash abababababababababababababababababababababababababababababababab and sets it up with the terms in this call: \"Event production\": 5500000000 base units across 2 milestones",
+        "fields": {
+          "kind": "invoke_contract",
+          "contract": "CDI5DUOR2HI5DUOR2HI5DUOR2HI5DUOR2HI5DUOR2HI5DUOR2HI5DZUV",
+          "function": "tw_new_multi_release_escrow",
+          "args": [
+            "GDKUEB62DFEXPXHUNLN75QV4FZ23KLK2RJBBQT7N7XAAAJHQ4PUNUPKW",
+            "0xabababababababababababababababababababababababababababababababab",
+            "0x0101010101010101010101010101010101010101010101010101010101010101",
+            "initialize_escrow",
+            [
+              {
+                "description": "Venue, sound, catering",
+                "engagement_id": "ENG-12",
+                "milestones": [
+                  {
+                    "amount": "4000000000",
+                    "approvals": {
+                      "approval_count": 0,
+                      "approved_by": [],
+                      "target": 1
+                    },
+                    "description": "Venue",
+                    "dispute": {
+                      "is_disputed": false,
+                      "reason": "",
+                      "resolved": false
+                    },
+                    "evidence": "",
+                    "receiver": "GAPCUE34P7RCPH45P4DEIAYKB2OAWRPXQHOOOGXEKGOA6Q4EAMLFISCZ",
+                    "released": false,
+                    "status": "pending"
+                  },
+                  {
+                    "amount": "1500000000",
+                    "approvals": {
+                      "approval_count": 0,
+                      "approved_by": [],
+                      "target": 1
+                    },
+                    "description": "Sound",
+                    "dispute": {
+                      "is_disputed": false,
+                      "reason": "",
+                      "resolved": false
+                    },
+                    "evidence": "",
+                    "receiver": "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3",
+                    "released": false,
+                    "status": "pending"
+                  }
+                ],
+                "platform_fee": 250,
+                "receiver_memo": 0,
+                "roles": {
+                  "admin": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+                  "approvers": [
+                    "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN"
+                  ],
+                  "dispute_resolvers": [
+                    "GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ"
+                  ],
+                  "observers": [],
+                  "platform": "GBJUOCLCKWFG4CBZAIVOMXDLE4R3GJ3S4XAML5DXNS4ONI7BBORPH6AS",
+                  "release_signers": [
+                    "GAY7GMRNJER5G3CBYEE33MAJSGJRQ67NTGKCBFXESJVCJR367UGS6MOR"
+                  ],
+                  "service_providers": [
+                    "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3"
+                  ]
+                },
+                "title": "Event production",
+                "trustline": {
+                  "address": "CBS7O4K3GAOG7JMNKPOY5DIM7MVTEOISF4OLYXDPUCKAAFHQZKQHLLCM"
+                }
+              }
+            ],
+            [
+              "GDKUEB62DFEXPXHUNLN75QV4FZ23KLK2RJBBQT7N7XAAAJHQ4PUNUPKW",
+              "0xabababababababababababababababababababababababababababababababab"
+            ]
+          ],
+          "protocol": {
+            "name": "trustless_work_escrow",
+            "variant": "multi-release v2"
+          },
+          "escrow": {
+            "kind": "multi-release",
+            "version": "v2",
+            "title": "Event production",
+            "engagementId": "ENG-12",
+            "description": "Venue, sound, catering",
+            "token": "CBS7O4K3GAOG7JMNKPOY5DIM7MVTEOISF4OLYXDPUCKAAFHQZKQHLLCM",
+            "total": "5500000000 base units",
+            "roles": {
+              "approvers": [
+                "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN"
+              ],
+              "serviceProviders": [
+                "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3"
+              ],
+              "releaseSigners": [
+                "GAY7GMRNJER5G3CBYEE33MAJSGJRQ67NTGKCBFXESJVCJR367UGS6MOR"
+              ],
+              "disputeResolvers": [
+                "GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ"
+              ],
+              "platform": "GBJUOCLCKWFG4CBZAIVOMXDLE4R3GJ3S4XAML5DXNS4ONI7BBORPH6AS",
+              "admin": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+              "observers": []
+            },
+            "platformFee": "2.5%",
+            "milestones": [
+              {
+                "description": "Venue",
+                "state": [],
+                "approvalsNeeded": 1,
+                "amount": "4000000000 base units",
+                "receiver": "GAPCUE34P7RCPH45P4DEIAYKB2OAWRPXQHOOOGXEKGOA6Q4EAMLFISCZ"
+              },
+              {
+                "description": "Sound",
+                "state": [],
+                "approvalsNeeded": 1,
+                "amount": "1500000000 base units",
+                "receiver": "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3"
+              }
+            ],
+            "receiverMemo": 0,
+            "state": []
+          },
+          "auth": [
+            {
+              "credentials": {
+                "kind": "source_account"
+              },
+              "invocations": [
+                {
+                  "depth": 0,
+                  "kind": "call",
+                  "contract": "CDI5DUOR2HI5DUOR2HI5DUOR2HI5DUOR2HI5DUOR2HI5DUOR2HI5DZUV",
+                  "function": "tw_new_multi_release_escrow",
+                  "args": [
+                    "GDKUEB62DFEXPXHUNLN75QV4FZ23KLK2RJBBQT7N7XAAAJHQ4PUNUPKW",
+                    "0xabababababababababababababababababababababababababababababababab",
+                    "0x0101010101010101010101010101010101010101010101010101010101010101",
+                    "initialize_escrow",
+                    [
+                      {
+                        "description": "Venue, sound, catering",
+                        "engagement_id": "ENG-12",
+                        "milestones": [
+                          {
+                            "amount": "4000000000",
+                            "approvals": {
+                              "approval_count": 0,
+                              "approved_by": [],
+                              "target": 1
+                            },
+                            "description": "Venue",
+                            "dispute": {
+                              "is_disputed": false,
+                              "reason": "",
+                              "resolved": false
+                            },
+                            "evidence": "",
+                            "receiver": "GAPCUE34P7RCPH45P4DEIAYKB2OAWRPXQHOOOGXEKGOA6Q4EAMLFISCZ",
+                            "released": false,
+                            "status": "pending"
+                          },
+                          {
+                            "amount": "1500000000",
+                            "approvals": {
+                              "approval_count": 0,
+                              "approved_by": [],
+                              "target": 1
+                            },
+                            "description": "Sound",
+                            "dispute": {
+                              "is_disputed": false,
+                              "reason": "",
+                              "resolved": false
+                            },
+                            "evidence": "",
+                            "receiver": "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3",
+                            "released": false,
+                            "status": "pending"
+                          }
+                        ],
+                        "platform_fee": 250,
+                        "receiver_memo": 0,
+                        "roles": {
+                          "admin": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+                          "approvers": [
+                            "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN"
+                          ],
+                          "dispute_resolvers": [
+                            "GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ"
+                          ],
+                          "observers": [],
+                          "platform": "GBJUOCLCKWFG4CBZAIVOMXDLE4R3GJ3S4XAML5DXNS4ONI7BBORPH6AS",
+                          "release_signers": [
+                            "GAY7GMRNJER5G3CBYEE33MAJSGJRQ67NTGKCBFXESJVCJR367UGS6MOR"
+                          ],
+                          "service_providers": [
+                            "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3"
+                          ]
+                        },
+                        "title": "Event production",
+                        "trustline": {
+                          "address": "CBS7O4K3GAOG7JMNKPOY5DIM7MVTEOISF4OLYXDPUCKAAFHQZKQHLLCM"
+                        }
+                      }
+                    ],
+                    [
+                      "GDKUEB62DFEXPXHUNLN75QV4FZ23KLK2RJBBQT7N7XAAAJHQ4PUNUPKW",
+                      "0xabababababababababababababababababababababababababababababababab"
+                    ]
+                  ],
+                  "understood": true,
+                  "protocol": {
+                    "name": "trustless_work_escrow",
+                    "variant": "multi-release v2"
+                  },
+                  "escrow": {
+                    "kind": "multi-release",
+                    "version": "v2",
+                    "title": "Event production",
+                    "engagementId": "ENG-12",
+                    "description": "Venue, sound, catering",
+                    "token": "CBS7O4K3GAOG7JMNKPOY5DIM7MVTEOISF4OLYXDPUCKAAFHQZKQHLLCM",
+                    "total": "5500000000 base units",
+                    "roles": {
+                      "approvers": [
+                        "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN"
+                      ],
+                      "serviceProviders": [
+                        "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3"
+                      ],
+                      "releaseSigners": [
+                        "GAY7GMRNJER5G3CBYEE33MAJSGJRQ67NTGKCBFXESJVCJR367UGS6MOR"
+                      ],
+                      "disputeResolvers": [
+                        "GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ"
+                      ],
+                      "platform": "GBJUOCLCKWFG4CBZAIVOMXDLE4R3GJ3S4XAML5DXNS4ONI7BBORPH6AS",
+                      "admin": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+                      "observers": []
+                    },
+                    "platformFee": "2.5%",
+                    "milestones": [
+                      {
+                        "description": "Venue",
+                        "state": [],
+                        "approvalsNeeded": 1,
+                        "amount": "4000000000 base units",
+                        "receiver": "GAPCUE34P7RCPH45P4DEIAYKB2OAWRPXQHOOOGXEKGOA6Q4EAMLFISCZ"
+                      },
+                      {
+                        "description": "Sound",
+                        "state": [],
+                        "approvalsNeeded": 1,
+                        "amount": "1500000000 base units",
+                        "receiver": "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3"
+                      }
+                    ],
+                    "receiverMemo": 0,
+                    "state": []
+                  },
+                  "meaning": "GDKUEB62DFEXPXHUNLN75QV4FZ23KLK2RJBBQT7N7XAAAJHQ4PUNUPKW deploys a new multi-release escrow contract, CCWHBQDL6E3OPQMNF5PY5DCSHITCZBJBCMBNZOGRO6PZA6VZGZWC2JGG, from code hash abababababababababababababababababababababababababababababababab and sets it up with the terms in this call: \"Event production\": 5500000000 base units across 2 milestones"
+                },
+                {
+                  "depth": 1,
+                  "kind": "call",
+                  "contract": "CCWHBQDL6E3OPQMNF5PY5DCSHITCZBJBCMBNZOGRO6PZA6VZGZWC2JGG",
+                  "function": "initialize_escrow",
+                  "args": [
+                    {
+                      "description": "Venue, sound, catering",
+                      "engagement_id": "ENG-12",
+                      "milestones": [
+                        {
+                          "amount": "4000000000",
+                          "approvals": {
+                            "approval_count": 0,
+                            "approved_by": [],
+                            "target": 1
+                          },
+                          "description": "Venue",
+                          "dispute": {
+                            "is_disputed": false,
+                            "reason": "",
+                            "resolved": false
+                          },
+                          "evidence": "",
+                          "receiver": "GAPCUE34P7RCPH45P4DEIAYKB2OAWRPXQHOOOGXEKGOA6Q4EAMLFISCZ",
+                          "released": false,
+                          "status": "pending"
+                        },
+                        {
+                          "amount": "1500000000",
+                          "approvals": {
+                            "approval_count": 0,
+                            "approved_by": [],
+                            "target": 1
+                          },
+                          "description": "Sound",
+                          "dispute": {
+                            "is_disputed": false,
+                            "reason": "",
+                            "resolved": false
+                          },
+                          "evidence": "",
+                          "receiver": "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3",
+                          "released": false,
+                          "status": "pending"
+                        }
+                      ],
+                      "platform_fee": 250,
+                      "receiver_memo": 0,
+                      "roles": {
+                        "admin": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+                        "approvers": [
+                          "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN"
+                        ],
+                        "dispute_resolvers": [
+                          "GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ"
+                        ],
+                        "observers": [],
+                        "platform": "GBJUOCLCKWFG4CBZAIVOMXDLE4R3GJ3S4XAML5DXNS4ONI7BBORPH6AS",
+                        "release_signers": [
+                          "GAY7GMRNJER5G3CBYEE33MAJSGJRQ67NTGKCBFXESJVCJR367UGS6MOR"
+                        ],
+                        "service_providers": [
+                          "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3"
+                        ]
+                      },
+                      "title": "Event production",
+                      "trustline": {
+                        "address": "CBS7O4K3GAOG7JMNKPOY5DIM7MVTEOISF4OLYXDPUCKAAFHQZKQHLLCM"
+                      }
+                    }
+                  ],
+                  "understood": true,
+                  "protocol": {
+                    "name": "trustless_work_escrow",
+                    "variant": "multi-release v2"
+                  },
+                  "escrow": {
+                    "kind": "multi-release",
+                    "version": "v2",
+                    "title": "Event production",
+                    "engagementId": "ENG-12",
+                    "description": "Venue, sound, catering",
+                    "token": "CBS7O4K3GAOG7JMNKPOY5DIM7MVTEOISF4OLYXDPUCKAAFHQZKQHLLCM",
+                    "total": "5500000000 base units",
+                    "roles": {
+                      "approvers": [
+                        "GBIRYNFBULFVEHPRNOZENOG6RZ4ZPTRDLR7HNMRKHV2QHISIDHOYV6ZN"
+                      ],
+                      "serviceProviders": [
+                        "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3"
+                      ],
+                      "releaseSigners": [
+                        "GAY7GMRNJER5G3CBYEE33MAJSGJRQ67NTGKCBFXESJVCJR367UGS6MOR"
+                      ],
+                      "disputeResolvers": [
+                        "GBSMGCAV74TNLRFP7DQRE5FDR3LN2BKTASO2JQIDOKUVOW32O5UQSZWQ"
+                      ],
+                      "platform": "GBJUOCLCKWFG4CBZAIVOMXDLE4R3GJ3S4XAML5DXNS4ONI7BBORPH6AS",
+                      "admin": "GC2ARDGTXCLC4ZFIVQ3RN64G7R7HVYOQEXY6WVRBKWVWMNQRWLGCQYWW",
+                      "observers": []
+                    },
+                    "platformFee": "2.5%",
+                    "milestones": [
+                      {
+                        "description": "Venue",
+                        "state": [],
+                        "approvalsNeeded": 1,
+                        "amount": "4000000000 base units",
+                        "receiver": "GAPCUE34P7RCPH45P4DEIAYKB2OAWRPXQHOOOGXEKGOA6Q4EAMLFISCZ"
+                      },
+                      {
+                        "description": "Sound",
+                        "state": [],
+                        "approvalsNeeded": 1,
+                        "amount": "1500000000 base units",
+                        "receiver": "GAY55PSV2N6HEJ3IWE3RGHFKMCDQQCZOBNQLSS6XQXIUK5OPUSMLYTS3"
+                      }
+                    ],
+                    "receiverMemo": 0,
+                    "state": []
+                  },
+                  "meaning": "Set up escrow CCWHBQDL6E3OPQMNF5PY5DCSHITCZBJBCMBNZOGRO6PZA6VZGZWC2JGG with the terms in this call: \"Event production\": 5500000000 base units across 2 milestones"
+                }
+              ]
+            }
+          ]
+        },
+        "fullyExplained": true
+      }
+    ],
+    "thresholds": [
+      {
+        "account": "GDKUEB62DFEXPXHUNLN75QV4FZ23KLK2RJBBQT7N7XAAAJHQ4PUNUPKW",
+        "required": "medium"
+      }
+    ],
+    "warnings": [
+      {
+        "code": "CONTRACT_INTERFACE_ONLY",
+        "severity": "caution",
+        "message": "Contract CDI5DUOR2HI5DUOR2HI5DUOR2HI5DUOR2HI5DUOR2HI5DUOR2HI5DZUV is called with the Trustless Work escrow interface (multi-release v2). Offline, this page cannot confirm that it runs Trustless Work's code: check that CDI5DUOR2HI5DUOR2HI5DUOR2HI5DUOR2HI5DUOR2HI5DUOR2HI5DZUV is the Trustless Work deployer you expect.",
+        "opIndex": 0
+      },
+      {
+        "code": "ESCROW_DEPLOY",
+        "severity": "caution",
+        "message": "Deploys a new escrow contract from code hash abababababababababababababababababababababababababababababababab. Check that this is a code hash Trustless Work publishes for multi-release escrows.",
+        "opIndex": 0
+      }
+    ],
+    "completeness": "full"
+  }
+}
