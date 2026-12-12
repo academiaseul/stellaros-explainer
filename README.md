@@ -1,10 +1,37 @@
 # StellarOS Explainer
 
-**Read exactly what a Stellar transaction does before you sign it.**
+**Paste any Stellar transaction and read, in plain English, exactly what it will do before anyone signs it.**
+
+![Networks: mainnet and testnet](https://img.shields.io/badge/Stellar-mainnet%20%7C%20testnet-2f5bd3) ![Integrations: Trustless Work and Reflector](https://img.shields.io/badge/integrations-Trustless%20Work%20%7C%20Reflector-1f7a3f) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-5c6370) ![Hackathon: Build Your Bridge 2026](https://img.shields.io/badge/hackathon-Build%20Your%20Bridge%202026-8a5a00)
+
+**Live:** https://stellaros.org · no sign-up, no wallet, works on a phone.
 
 Paste a transaction (its XDR) or a `web+stellar:tx` link. The Explainer turns it into plain sentences: who pays whom, how much of which asset, which signer changes it makes, which threshold each part needs, and what could go wrong. Anything it cannot fully explain is marked, so you know not to sign blind.
 
 The website version runs entirely in your browser. There is no login and no wallet connection. It never signs, submits or stores anything, and it sends your transaction nowhere. The one optional extra, US dollar values for mainnet amounts, goes online only when you click its button, and sends only which assets to price (see below).
+
+## Test it in three steps
+
+1. Open **https://stellaros.org**.
+2. Under the input box, click **a deposit into a Trustless Work escrow**. You see the escrow's full terms (amount, receiver, every role, the platform fee, each milestone), the token transfer the deposit authorises, and a reminder to check the escrow's contract ID.
+3. Click **Circle USDC and XLM on mainnet**, then **Show US dollar values**. Each amount gets a dollar estimate from the Reflector oracle, read from two independent servers that must agree.
+
+To go further, paste a transaction of your own: build one in [Stellar Lab](https://lab.stellar.org) or copy the XDR a wallet or dapp asks you to sign. Choose its network, mainnet or testnet, before you click **Explain**. Nothing is signed or submitted, so this is safe with a real transaction.
+
+| A Trustless Work escrow deposit | US dollar values from Reflector |
+| --- | --- |
+| ![The Explainer on a Trustless Work escrow deposit](docs/screenshots/escrow.png) | ![US dollar values next to the exact amounts](docs/screenshots/usd-values.png) |
+
+## Where Stellar is used
+
+| What | How |
+| --- | --- |
+| Transactions | Decoded from their exact bytes (XDR) with the Stellar SDK, for mainnet and testnet. The transaction hash shown is the one that gets signed. |
+| Smart contracts (Soroban) | Contract calls and their authorisation entries: what each signature approves. |
+| [Trustless Work](https://github.com/Trustless-Work/trustless-work-smart-escrow) | Escrow contract calls (single-release and multi-release, versions 1 and 2) are read against Trustless Work's published contract interface. |
+| [Reflector](https://reflector.network/docs) | Prices from Reflector's mainnet oracle contract [`CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN`](https://stellar.expert/explorer/public/contract/CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN), read through public Stellar RPC servers (`simulateTransaction`, read only). |
+
+**No secrets.** This repository holds no keys, API keys or passwords, and the page has no backend: it is static files with a strict Content Security Policy.
 
 > **Independent project.** StellarOS is not affiliated with, sponsored or endorsed by the Stellar Development Foundation. Stellar is a trademark of the Stellar Development Foundation.
 
@@ -47,10 +74,9 @@ The website does not look up accounts, so it shows none of these.
 
 The output is regression-tested against a **golden corpus** of 22 transactions in `packages/explainer/corpus/`. Any change in an explanation fails the tests until it is reviewed.
 
-## Try it
+## Run it locally
 
-- Live: https://stellaros.org (going live in December 2026)
-- Locally (Node 22):
+Node 22:
 
 ```bash
 npm ci
@@ -83,6 +109,7 @@ This project is entered in **Build Your Bridge** (Stellar Chile, Stellar Türkiy
 - Naming issued assets such as USDC from the transaction's own footprint (see above), so a prepared USDC transfer is fully explained on the website with no network access. One more corpus transaction covers it.
 - The library's asset-registry checks now also cover Stellar Asset Contract calls and escrow tokens; before, they ran only for classic operations. One existing corpus transaction changed as a result: a USDC transfer whose registry says the issuer can freeze balances now carries that caution, as a USDC payment already did.
 - A second example on the page: a deposit into a Trustless Work escrow.
+- This README's quick test, Stellar overview and screenshots.
 - Optional US dollar values from the [Reflector](https://reflector.network/docs) price oracle, cross-checked between two public servers (see above), with a third example on the page: a mainnet payment of Circle USDC and XLM between made-up accounts, never submitted, to try them.
 
 **AI assistance.** Most of this code was written by an AI coding assistant (Claude, by Anthropic), directed and reviewed by the team.
