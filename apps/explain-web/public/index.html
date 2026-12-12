@@ -66,6 +66,7 @@
   .error { color: var(--danger); font-weight: 600; }
   footer { color: var(--muted); font-size: 13px; margin-top: 32px; }
   h1 .sub { font-weight: 400; color: var(--muted); }
+  .usd-note { margin: 8px 0 0; }
   [hidden] { display: none !important; }
 </style>
 <script src="/app.js" defer></script>
@@ -99,6 +100,10 @@
     <div class="panel">
       <h2>What it does</h2>
       <ol class="ops" id="ops"></ol>
+    </div>
+    <div class="panel" id="usd-panel" hidden>
+      <h2>US dollar values</h2>
+      <div id="usd"></div>
     </div>
     <div class="panel">
       <h2>Who must sign</h2>

@@ -19,6 +19,7 @@ import {
   nativeToScVal,
   xdr,
 } from '@stellar/stellar-sdk';
+import { PRICE_SERVERS } from './src/prices.js';
 
 const OUT = 'static-dist';
 mkdirSync(OUT, { recursive: true });
@@ -111,18 +112,27 @@ const escrowExample = new TransactionBuilder(new Account(funder, '2000'), { fee:
   .build()
   .toXDR();
 
+// A deterministic mainnet example for the US dollar values: 2,500 USDC (Circle's) from a made-up
+// account, never submitted (its sequence number does not exist on chain).
+const mainnetExample = new TransactionBuilder(new Account(kp(1).publicKey(), '1000'), { fee: '1000', networkPassphrase: Networks.PUBLIC, memo: Memo.text('INV-2026-0042') })
+  .addOperation(Operation.payment({ destination: kp(8).publicKey(), asset: new Asset('USDC', 'GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN'), amount: '2500' }))
+  .addOperation(Operation.payment({ destination: kp(9).publicKey(), asset: Asset.native(), amount: '150' }))
+  .setTimebounds(0, 1_893_456_000) // 2030-01-01
+  .build()
+  .toXDR();
+
 let html = readFileSync('public/index.html', 'utf8');
 html = html
   .replace('<script src="/app.js" defer></script>', `<script src="/app.js" integrity="${sri}" crossorigin="anonymous" defer></script>`)
-  .replace('Nothing is signed, submitted or stored. No wallet connection.', 'Decoded entirely in your browser. Nothing is sent anywhere, signed or stored.')
+  .replace('Nothing is signed, submitted or stored. No wallet connection.', 'Decoded entirely in your browser. Nothing is signed or stored, and nothing is sent anywhere unless you ask for US dollar values.')
   .replace(
     '<p id="error" class="error" role="alert" hidden></p>',
-    `<p class="hint" style="margin:10px 0 0">No transaction handy? Try an example: <a href="#" id="example" data-xdr="${example}">a USDC payment</a> or <a href="#" id="example-escrow" data-xdr="${escrowExample}">a deposit into a Trustless Work escrow</a> (made-up accounts on testnet).</p>\n    <p id="error" class="error" role="alert" hidden></p>`,
+    `<p class="hint" style="margin:10px 0 0">No transaction handy? Try an example: <a href="#" id="example" data-xdr="${example}">a USDC payment</a> or <a href="#" id="example-escrow" data-xdr="${escrowExample}">a deposit into a Trustless Work escrow</a> (made-up accounts on testnet), or <a href="#" id="example-mainnet" data-network="mainnet" data-xdr="${mainnetExample}">Circle USDC and XLM on mainnet</a>, to try the US dollar values (made-up accounts, never submitted).</p>\n    <p id="error" class="error" role="alert" hidden></p>`,
   );
-if (!html.includes(sri) || !html.includes('id="example"') || !html.includes('id="example-escrow"')) throw new Error('index.html template changed; update build-static.ts');
+if (!html.includes(sri) || !html.includes('id="example"') || !html.includes('id="example-escrow"') || !html.includes('id="example-mainnet"') || !html.includes('id="usd-panel"')) throw new Error('index.html template changed; update build-static.ts');
 writeFileSync(`${OUT}/index.html`, html);
 
-const csp = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+const csp = `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ${PRICE_SERVERS.map((u) => new URL(u).origin).join(' ')}; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`;
 writeFileSync(
   `${OUT}/vercel.json`,
   JSON.stringify(

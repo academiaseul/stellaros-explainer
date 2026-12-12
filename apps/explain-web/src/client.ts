@@ -1,10 +1,13 @@
 /**
  * Fully client-side Explainer for static hosting (e.g. Vercel). The transaction is decoded in the
- * visitor's browser by the open-source Explainer; nothing is sent to any server.
+ * visitor's browser by the open-source Explainer; nothing is sent to any server. The one exception is
+ * opt-in: the "Show US dollar values" button asks two public RPC servers for oracle prices (prices.ts),
+ * sending only the asset names, never the transaction.
  * Untrusted values (memos, asset codes, data entries) are only ever inserted as text.
  */
 import { Networks } from '@stellar/stellar-sdk';
-import { explain, explanationHash, type AuthEntryView, type EscrowTerms, type Explanation, type InvocationView, type NetworkName } from '@stellaros/explainer';
+import { assetLabel, explain, explanationHash, type AuthEntryView, type EscrowTerms, type Explanation, type InvocationView, type NetworkName } from '@stellaros/explainer';
+import { amountsIn, crossCheckedPrices, formatPrice, formatUsd, host, PRICE_SERVERS, priceTime, PriceError, REFLECTOR_CEX_ORACLE, usdCents, type Fetch } from './prices.js';
 
 const PASSPHRASE_TO_NETWORK: Record<string, NetworkName> = {
   [Networks.PUBLIC]: 'mainnet',
@@ -92,7 +95,76 @@ function render(e: Explanation) {
   kv(env, 'Signatures attached', String(e.envelope.signatureCount));
   kv(env, 'Explanation hash', explanationHash(e));
   $('raw').textContent = JSON.stringify(e, null, 2);
+  dollars(e);
   $('result').hidden = false;
+}
+
+/** Bumped on every new explanation, so a price answer for an earlier transaction is dropped. */
+let shown = 0;
+
+/**
+ * The US dollar panel. Nothing goes online until the visitor clicks the button; then only the
+ * assets to price are sent (to two public RPC servers), never the transaction.
+ */
+function dollars(e: Explanation) {
+  const id = ++shown;
+  const box = $('usd');
+  box.replaceChildren();
+  $('usd-panel').hidden = false;
+  const amounts = amountsIn(e);
+  const priced = amounts.filter((a) => a.ticker);
+  if (e.network !== 'mainnet') {
+    box.append(el('p', { class: 'hint' }, 'Only for mainnet transactions: testnet tokens have no market price.'));
+    return;
+  }
+  if (!priced.length) {
+    box.append(el('p', { class: 'hint' }, 'Nothing to price: this page prices only XLM, and USDC and EURC issued by Circle.'));
+    return;
+  }
+  const button = el('button', { type: 'button' }, 'Show US dollar values') as HTMLButtonElement;
+  const note = el(
+    'p',
+    { class: 'hint usd-note' },
+    `Optional. Your browser asks two public Stellar servers (${PRICE_SERVERS.map(host).join(' and ')}) for Reflector's latest prices of ${[...new Set(priced.map((a) => a.ticker))].join(', ')}. They see your IP address and those asset names, never this transaction. A value is shown only when both servers agree.`,
+  );
+  box.append(button, note);
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    button.textContent = 'Asking two servers…';
+    const status = el('p', { class: 'hint usd-note', role: 'status' });
+    try {
+      const prices = await crossCheckedPrices(
+        priced.map((a) => a.ticker!),
+        { fetch: fetch.bind(globalThis) as unknown as Fetch, now: BigInt(Math.floor(Date.now() / 1000)), signal: AbortSignal.timeout(15_000) },
+      );
+      if (id !== shown) return;
+      const dl = el('dl', { class: 'kv' });
+      for (const a of amounts) {
+        const p = a.ticker ? prices.get(a.ticker) : undefined;
+        const what = `${a.amount} ${assetLabel(a.asset)}`;
+        const cents = p ? usdCents(a.amount, p) : 0n;
+        const value = p ? (cents === 0n && /[1-9]/.test(a.amount) ? 'under $0.01' : `≈ ${formatUsd(cents)}`) : a.ticker ? 'no Reflector price' : 'not priced (this page prices only XLM and Circle USDC and EURC)';
+        dl.append(el('dt', {}, a.where), el('dd', {}, `${what}: ${value}`));
+      }
+      const used = [...prices.values()].filter((p) => p !== undefined);
+      const times = [...new Set(used.map((p) => priceTime(p.timestamp)))].join(', ');
+      box.replaceChildren(
+        dl,
+        el(
+          'p',
+          { class: 'hint usd-note' },
+          `Reflector prices (oracle contract ${REFLECTOR_CEX_ORACLE}) at ${times}: ${used.map((p) => `${p.ticker} ${formatPrice(p)}`).join(', ')}. Both servers agreed. These are estimates; what gets signed is the exact amounts above.`,
+        ),
+      );
+    } catch (err) {
+      if (id !== shown) return;
+      button.disabled = false;
+      button.textContent = 'Try again';
+      status.textContent = `No US dollar values: ${err instanceof PriceError ? err.message : 'the servers could not be reached.'} The explanation above does not depend on them.`;
+      box.querySelector('[role=status]')?.remove();
+      box.append(status);
+    }
+  });
 }
 
 /** Text from the transaction, with invisible and direction-changing characters shown as codes. */
@@ -180,7 +252,7 @@ if (typeof document !== 'undefined') {
       link.addEventListener('click', (ev) => {
         ev.preventDefault();
         ($('input') as HTMLTextAreaElement).value = link.dataset.xdr ?? '';
-        ($('network') as HTMLSelectElement).value = 'testnet';
+        ($('network') as HTMLSelectElement).value = link.dataset.network === 'mainnet' ? 'mainnet' : 'testnet';
         go();
       });
   });
